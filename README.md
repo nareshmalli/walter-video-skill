@@ -6,7 +6,7 @@ My agent skill that I use every week to make real YouTube videos, not AI slop.
 
 Making a faceless channel that grows is hard. Tools like "AI video generators" and one-click script writers try to help by owning the whole process. But while doing so, they take away your control, copy what everyone else is making, and put wrong numbers in front of viewers who trust you with their money.
 
-This skill is small, easy to adapt and built around one channel's SOP. It works with any model that runs in Claude Code. It's based on a real operating manual: 6 locked series, a 5-check idea gate, a fixed script structure and a mandatory fact-check. It's also updated with lessons from real published videos. Hack around with it. Make it your own. Enjoy.
+This skill is small, easy to adapt and built around one channel's SOP. It works with any model that runs in Claude Code. It's based on a real operating manual: 6 locked series, a 6-check idea gate, audience listening (vidIQ comments + Reddit), an emotion map, a fixed script structure and a mandatory fact-check. It's also updated with lessons from real published videos. Hack around with it. Make it your own. Enjoy.
 
 ---
 

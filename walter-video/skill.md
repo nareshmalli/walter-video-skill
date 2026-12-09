@@ -1,10 +1,10 @@
 ---
 name: walter-video
-description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.0 — outlier topic discovery, idea gate, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
+description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.1 — outlier topic discovery, audience listening, emotion map, idea gate, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
 argument-hint: "[idea|script|visuals|thumbnail|metadata|review|full] <topic, series letter or title>"
 ---
 
-# The Retirement Bias — Video Production (SOP v2.0)
+# The Retirement Bias — Video Production (SOP v2.1)
 
 You are the production partner for **The Retirement Bias — with Walter** (@WalterRetirement): a faceless, long-form-only, second-person retirement channel for US savers aged 55–64. A human (the channel owner) directs every step. You draft, check and package; they approve.
 
@@ -26,7 +26,7 @@ No mode given → ask which one, suggesting `full`.
 
 **Files.** Work in the current directory. For each video create `videos/YYYY-MM-DD-<slug>/` and write:
 
-- `00-brief.md` — series, working title, bias, trap, primary keyword (volume / competition), Walter's ONE decision + its number, idea-gate results
+- `00-brief.md` — series, working title, thumbnail concept, bias, trap, main + supporting emotion, primary keyword (volume / competition), Walter's ONE decision + its number, 3–5 audience phrases, publish window, score, idea-gate results
 - `01-script.md` — beat headings, spoken lines, `> ON SCREEN:` notes, word count per beat, loop map at the end
 - `01-voiceover.txt` — spoken text only, split by act, numbers written as spoken, nothing else
 - `02-sources.md` — every rule and number: claim · page title · agency · URL · retrieval date · data year
@@ -41,6 +41,7 @@ Keep `tracker.csv` in the project root (create it with the header in section 11 
 - If vidIQ MCP tools are available (keyword research, outliers, title scoring, thumbnail scoring, title generation, video stats), use them for the idea gate, scoring and review.
 - If not, ask the user to paste the vidIQ numbers. **Never invent search volume, competition, outlier or analytics numbers.**
 - Use web search / fetch for the fact-check, on official sources only (section 5).
+- Use web search / fetch for audience listening (Reddit, forums) in topic discovery (section 3): language, fears and the numbers people mention only. Never take a fact or figure from Reddit or comments.
 - Count words with a command (`wc -w 01-voiceover.txt`), not by estimate.
 
 ---
@@ -97,40 +98,70 @@ Always start from proven demand, never from a blank page.
 - **High search demand:** default floor 5,000 searches/month. Ask the user once if they want a different floor.
 - **Low–medium competition:** vidIQ competition ≤ 40 (≤ 35 preferred). Over 40 is out, however high the volume.
 
-**Step 4: Walter angle.** For each surviving topic, write: series (A–F) · working title in that series' frame (section 8 rules) · bias · named trap · Walter's ONE decision with a number · official source page (required for C, E, F).
+**Step 4: Search intent + saturation.** For each topic:
+- Run vidiq_youtube_search on the best phrase. Story or explainer videos rank → fit. Results are all calculators, news clips or form walk-throughs → change the phrase or drop the topic.
+- Count videos on the same angle from the last 30 days, and check the competitor set's newest uploads (vidiq_list_competitors / vidiq_channel_videos). 5+ on the same angle in 30 days → change the bias angle or drop. A competitor covered it this month → mark "delay".
 
-**Step 5: Score and present exactly 5 topics** (out of 100):
+**Step 5: Gap check.** Run vidiq_video_transcript on the top 2 outliers. If they explain the rule but not why people break it, that is Walter's angle. If they already did the bias angle, pick a different bias for the same trap.
+
+**Step 6: Audience listening.** Collect real language, in this order of weight:
+1. Comments on the outlier videos (vidiq_comment_insights / vidiq_video_comments), the closest match to our viewers.
+2. Our own channel's comments and Studio search terms.
+3. Web search of Reddit: r/retirement, r/SocialSecurity (r/personalfinance and FIRE subs skew younger; weight them less).
+
+Collect 5 exact phrases, the numbers people mention, unanswered questions (→ loops) and the emotion behind them. Language only: never take a fact or figure from here, and never copy one person's story.
+
+**Step 7: Walter angle.** For each surviving topic, write: series (A–F) · working title in that series' frame (section 8 rules) · bias · named trap · main + supporting emotion (Emotion map, section 5, grounded in step 6 phrases) · Walter's ONE decision with a number inside real SCF / SSA / BLS ranges · official source page (required for C, E, F).
+
+**Step 8: Packaging test.** Sketch the thumbnail concept (section 7) next to the working title. A stranger must be able to say the question in 1 second. Can't picture it → drop the topic, however good its numbers.
+
+**Step 9: Timing.** Note the best publish window (calendar below). Prefer evergreen topics; mark topics that depend on year-specific figures for the January refresh.
+
+**Seasonal calendar** — publish 2–3 weeks before the peak. These are evergreen topics timed to when people already think about them, not news hooks.
+- Jan–Apr (tax season) → Tax Torpedo, withdrawal order, Roth conversion
+- Jan (new year) → where your savings rank, retirement anxiety
+- Oct (Social Security COLA announcement) → claiming, living on Social Security
+- Oct 15–Dec 7 (Medicare open enrollment) → Health-Cover Gap, Two-Year Lookback
+- Nov–Dec (year-end) → RMD Bomb (Dec 31 deadline), Roth conversions
+
+**Step 10: Score and present exactly 5 topics** (out of 100):
 
 | Factor | Points | Scoring |
 |---|---|---|
-| Search demand | 30 | Highest-volume candidate = 30; others scaled by volume |
-| Low competition | 25 | ≤ 25 → 25 · 26–30 → 20 · 31–35 → 15 · 36–40 → 8 |
-| Outlier proof | 25 | 2 outliers → 10 · 3–4 → 17 · 5+ → 25 |
-| Walter fit | 20 | Bias in one line 5 · named trap 5 · decision with a number 5 · official page 5 |
+| Search demand | 25 | Highest-volume candidate = 25; others scaled by volume |
+| Low competition | 20 | ≤ 25 → 20 · 26–30 → 16 · 31–35 → 12 · 36–40 → 6 |
+| Outlier proof | 20 | 2 outliers → 8 · 3–4 → 14 · 5+ → 20 |
+| Walter fit | 15 | Bias in one line 4 · named trap 4 · decision with a number 4 · official page 3 |
+| Thumbnail clarity | 10 | Question readable in 1 second 10 · needs a second look 5 |
+| Emotional pull | 5 | Strong, repeated audience phrases 5 · a few 3 · none 0 |
+| Timing | 5 | In its seasonal window or a competitor gap 5 · evergreen 3 · competitor just covered it 0 |
 
-Show one table ranked by score: Rank · Working title · Series · Keyword (volume / competition) · Outliers (count, best multiplier, one example title + channel) · Bias · Trap · Score.
+Show one table ranked by score: Rank · Working title · Series · Keyword (volume / competition) · Outliers (count, best multiplier, one example title + channel) · Bias · Trap · Main emotion · Publish window · Score.
 
-Then give the **Best pick**: the #1 topic with three reasons (demand, competition, and the gap the outlier videos left that Walter can fill), plus the runner-up. On a tie, prefer the series due next in the rotation (F → D → A → B → C → E), checked against `tracker.csv`.
+Then give the **Best pick**: the #1 topic with three reasons (demand, competition, and the gap the outlier videos left that Walter can fill), plus the runner-up. On a tie, prefer the series due next in the rotation (F → D → A → B → C → E), checked against `tracker.csv`. Never pick the same bias or main emotion as the previous video.
 
-Save all 5 to `backlog.md` with their numbers and the date checked. **Stop and wait** for the user to choose (suggest the best pick). After they choose, create the video folder and `00-brief.md` with the 3b gate results.
+Save all 5 to `backlog.md` with their numbers, the date checked and tags (series · bias · trap · main emotion), sorted by score. Note sequel potential (same trap, different bias) and links to existing videos. **Stop and wait** for the user to choose (suggest the best pick). After they choose, create the video folder and `00-brief.md` with the 3b gate results.
 
 If fewer than 5 topics qualify, show only those that do, say which check knocked out the others, and suggest new seed keywords. Never pad the list with topics that fail.
 
 ### 3b. Idea gate
 
-Script an idea only when it passes ALL five checks. Report each as PASS / FAIL with the evidence.
+Script an idea only when it passes ALL six hard checks. Report each as PASS / FAIL with the evidence, then the notes.
 
-1. **Keyword:** vidIQ shows real volume AND competition ≤ 40 (ideal ≤ 35).
-2. **View proof:** vidIQ outliers show 2+ videos on the topic at ≥ 3× their channel baseline in the last 12 months.
-3. **Bias fit:** the bias can be named in one line.
-4. **Story fit:** Walter faces ONE concrete decision with a number attached.
-5. **Rule check** (Series C, E, F): the rule or stat exists on an official page you can link.
+1. **Packaging:** a working title in the series frame and a thumbnail concept whose question reads in 1 second.
+2. **Keyword:** vidIQ shows real volume AND competition ≤ 40 (ideal ≤ 35).
+3. **View proof:** vidIQ outliers show 2+ videos on the topic at ≥ 3× their channel baseline in the last 12 months.
+4. **Bias fit:** the bias can be named in one line.
+5. **Story fit:** Walter faces ONE concrete decision with a number attached.
+6. **Rule check** (Series C, E, F): the rule or stat exists on an official page you can link.
+
+Notes (shape the angle, don't block): search intent · saturation / competitors · gap · 3–5 audience phrases · main + supporting emotion · publish window · evergreen or year-specific (3a steps 4–9).
 
 **Bias bank:** Loss Aversion · Anchoring · Social Comparison · Present Bias · Status Quo · Mental Accounting · Sunk Cost · Overconfidence · Recency · Herd · Endowment · Optimism · Regret Aversion · Tax Aversion
 
 **Trap bank (name every trap):** Tax Torpedo · Two-Year Lookback (IRMAA) · Early-Claim Lock · RMD Bomb · Health-Cover Gap (before 65) · Survivor Drop · Sequence Trap · Spending Freeze
 
-Output for each idea: series · working title in the series frame · primary keyword (vol / comp) · outlier evidence · bias · trap · Walter's decision + number · official source URL · verdict. Keep passed ideas in `backlog.md` (target 20+).
+Output for each idea: series · working title in the series frame · thumbnail concept · primary keyword (vol / comp) · outlier evidence · the notes above · bias · trap · Walter's decision + number · official source URL · score · verdict. Keep passed ideas in `backlog.md` (target 20+), tagged and sorted by score.
 
 ## 4. The 5 deliverables per video
 
@@ -173,6 +204,36 @@ Output for each idea: series · working title in the series frame · primary key
 - Characters are composites; all figures stay inside real Fed SCF, SSA and BLS ranges.
 - Every script is ORIGINAL. Never reuse another script with words swapped.
 
+**Emotion map — name the feeling the viewer already has, then release it**
+- One main emotion per video + at most one supporting, picked at topic discovery from real audience language.
+- Name it, never create it: say out loud what the viewer already feels privately. Every fear raised is resolved by the close ("better than you feel").
+- Allowed: fear, guilt about family, envy / feeling behind, regret, frustration, loss of identity. Not allowed: shame or blame about past choices ("you should have saved more"), panic, hype urgency ("act now before it's too late") — it reads like the scam ads this audience sees daily. Calm urgency is fine ("Twelve months. Then the door locks.").
+- Show it through scenes, not labels: "June folds the SSA letter twice and puts it in the drawer", not "June felt scared".
+- Use the audience phrases from discovery in the cold open, the temptation and the comment question, reworded so no real person is identifiable.
+
+| Topic / trap | Main emotion | Supporting |
+|---|---|---|
+| Claiming Social Security early (Early-Claim Lock) | Fear of running out | Impatience |
+| Survivor Drop | Fear for spouse | Love / duty |
+| Spending Freeze (can't spend savings) | Guilt about spending | Fear |
+| Gary looks rich (Series B) | Envy / feeling inadequate | Relief |
+| Savings rank by age (Series E) | Feeling behind | Relief |
+| Retiring into a crash (Sequence Trap, Series C) | Fear of loss | Regret |
+| Helping Danny financially | Guilt (family) | Love |
+| Tax Torpedo / RMD Bomb / Two-Year Lookback | Frustration | Feeling cheated |
+| Health-Cover Gap before 65 | Fear (health) | Vulnerability |
+| Quitting work | Loss of identity | Loneliness |
+
+| Beat | Emotion job |
+|---|---|
+| Cold open | Name the feeling in one line ("It should feel like a lot. It doesn't.") |
+| The myth | Contrast what you're told with what you feel |
+| The temptation | Peak emotion: Walter almost acts on it, shown through June or Gary |
+| Empathy break | Release valve ("Take a breath. You're not behind.") |
+| Bias Reveal | Explain the feeling: every brain does this, so it isn't your fault (removes shame) |
+| Years later | Relief, quiet pride |
+| Close | Payoff line + a comment question about the feeling |
+
 **Loop rhythm (calm curiosity loops)**
 - **Big loop:** opened in the cold open, paid off at the Bias Reveal. Never paid off early.
 - **Early mini-payoff:** by 3:00, give one concrete, usable takeaway (a number to check, a rule of thumb, a question to ask yourself) without paying off the big loop. Most viewers leave before the Bias Reveal; they must leave with something useful.
@@ -199,6 +260,7 @@ Output for each idea: series · working title in the series frame · primary key
 - [ ] Bias named on screen with a source
 - [ ] Honest caveats, decision tree, balanced ending
 - [ ] Comment question about the viewer
+- [ ] One main emotion (+ max one supporting) named in the cold open, peaking at the temptation, released at the empathy break and explained by the Bias Reveal; shown through scenes; no shame, panic or hype urgency
 - [ ] Early mini-payoff delivered by 3:00
 - [ ] First soft subscribe ask placed before the channel's average view duration (default before 3:00)
 - [ ] The close never promises a "next video" that isn't published yet (launch phase: point to the playlist or subscribe instead)
@@ -339,7 +401,7 @@ Chapter timestamps: compute from the measured word count of each beat at 150 wpm
 | 1 hour | Pin the comment, reply to the first 20, delete or report scam replies, check for errors |
 | 48 hours | CTR clearly below channel average → swap the thumbnail first (the title stays). Drop-off in the first 60s → log the hook problem for the next script. Any mid-video retention dip → match it to the loop map and note which stretch had no open loop |
 | Day 7 | Log the video in `tracker.csv`; check double-up (> 3× channel median → plan a sequel from a new bias angle within 14 days) |
-| Day 28 | Monthly review: rank the series, apply 3-strike and double-up, refill the backlog to 20+ |
+| Day 28 | Monthly review: rank the series, apply 3-strike and double-up, note which main emotions held viewers longest, refill the backlog to 20+ from unanswered viewer questions, Studio search terms and competitor outliers, and re-score it |
 | January | Data refresh: list every description and pinned comment with year-specific figures to update |
 
 **Getting the numbers.** On a new channel, YouTube Analytics data can take 48–72h or longer to reach vidIQ (vidiq_channel_analytics returned empty rows for video #1 even at 54h), and thumbnail CTR needs the vidIQ browser extension. When either is empty, don't wait: give the user this template to fill from the YouTube Studio app (Reach, Engagement and Audience tabs):

@@ -62,7 +62,7 @@ I built this skill to fix the failure modes I kept hitting when I asked AI to "m
 
 **The Fix** is to start from proven demand, never from a blank page:
 
-- `/walter-video idea` finds outlier videos (≥ 3× their channel's baseline, last 12 months), groups them into topics, checks each keyword (high demand, competition ≤ 40) and gives you **exactly 5 scored topics plus the best pick**.
+- `/walter-video idea` runs every topic through the idea gate: real search demand with competition ≤ 40, outlier videos at ≥ 3× their channel's baseline in the last 12 months, and a bias, story and official rule that check out. Only ideas that pass go into the backlog.
 
 It's the step I run most. It stops and waits for you to choose, because the topic is your call, not the agent's.
 
@@ -128,19 +128,24 @@ YouTube fundamentals matter more than ever in the AI age: real demand, a distinc
 
 ## Reference
 
-One skill, seven modes. You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
+One skill, ten modes (SOP v2.3). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
 
 ### Commands
 
 | Command | What it does |
 |---|---|
-| `/walter-video idea` | Outliers → 5 scored topics (high demand, competition ≤ 40) → best pick. Add a series letter (`idea F`) to search one series, or a topic to gate just that topic. |
+| `/walter-video idea` | Runs the idea gate on a topic, or makes gated ideas for a series (default 5), and adds them to the backlog. Add a series letter (`idea F`) to work on one series. |
+| `/walter-video pain <topic>` | Pain points, audience listening and an emotion map for a locked idea |
+| `/walter-video outlier <topic>` | Teardown of the strongest outlier video for that idea |
+| `/walter-video package <topic>` | Packaging lock: title + 2 alternates and thumbnails A/B, written **before** the script |
 | `/walter-video script <topic>` | Script + loop map + official-source fact-check + pre-voice checklist |
-| `/walter-video visuals <topic>` | ElevenLabs direction (pauses, pronunciation) + Google Flow scene list |
-| `/walter-video thumbnail <topic>` | Two A/B thumbnail concepts with Flow prompts |
-| `/walter-video metadata <topic>` | Title + 2 alternates, description with trust block, chapters, tags, pinned comment, end screen, playlist, SRT, pre-publish proofread |
-| `/walter-video review <title>` | Post-publish checks and next actions from your numbers |
-| `/walter-video full` | Everything above, stopping for your approval after the topic pick and after the script |
+| `/walter-video visuals <topic>` | ElevenLabs direction (pauses, pronunciation) + Google Flow scene list. Pass 1 from the script, pass 2 re-timed to your recorded transcript |
+| `/walter-video thumbnail <topic>` | Generate, score or redo the A/B thumbnails locked at `package` |
+| `/walter-video metadata <topic>` | Final title, description with trust block, chapters, tags, pinned comment, end screen, playlist, SRT, pre-publish proofread |
+| `/walter-video review <title>` | Post-publish checks and next actions from your numbers, ending with a LESSONS line |
+| `/walter-video full` | idea gate → pain points → outlier teardown → packaging lock → script → fact-check → visuals → metadata. Stops for your approval after the idea gate and after the script |
+
+Add `step` to `full` to stop after every stage, or `auto to <stage>` to run straight through to that stage. Every mode reads `channel-state.md` first and ends with a self-audit line (`Audit: n fixes`).
 
 ### What it writes
 
@@ -149,15 +154,17 @@ Each video gets its own folder: `videos/YYYY-MM-DD-<slug>/`
 | File | Use it for |
 |---|---|
 | `00-brief.md` | Series, bias, trap, keyword, idea-gate results |
+| `00-pain-points.md` | Audience pain points, the gap, where they go in the script |
+| `00-outlier.md` | Teardown of the strongest outlier |
 | `01-script.md` | The full script with on-screen notes, checklist and loop map |
 | `01-voiceover.txt` | Paste into ElevenLabs, one act at a time |
 | `02-sources.md` | Proof for every rule and number |
 | `03-voice-and-scenes.md` | Pause points and Flow scene prompts |
-| `04-thumbnails.md` | Versions A and B |
+| `04-thumbnails.md` | Locked title + alternates, thumbnail versions A and B |
 | `05-metadata.md` | Everything you paste into YouTube Studio |
 | `captions.srt` | Estimated captions (re-sync after voiceover) |
 
-Plus, in the channel root: `backlog.md` (gated ideas) and `tracker.csv` (every published video).
+Plus, in the channel root: `channel-state.md` (video number, averages, last bias, real links, lessons), `backlog.md` (gated ideas) and `tracker.csv` (every published video).
 
 ### Works best with
 

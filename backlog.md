@@ -27,3 +27,20 @@ Sorted by score.
 - The "can't spend your savings" cluster is the strongest in the lane: at least 8 channels published near-identical titles in 2026 and all broke out (2×–39×), including a faceless AI-labeled channel with 8.2K subscribers (Econ in a Nutshell `5c81AORL5cI`, 324K). That's proof that a faceless channel can win here.
 - Long-tail feeling keywords ("afraid to spend money in retirement", "one more year retirement", "run out of money in retirement") all show under 750 searches/month. This lane grows through suggested, not search; use the broad keywords in the table for tags and description.
 - Best keyword found: "retirement regrets", 42.8K/month, competition 23, demand +73%.
+
+## Keyword plan: "retirement planning" family (vidIQ, 2026-12-13)
+
+| Keyword | Searches/mo (worldwide) | US | Competition | Trend | Use |
+|---|---|---|---|---|---|
+| retirement planning | 683K | 103K | 35 | flat | Supporting tag on every video, never the main keyword |
+| retirement planning at 60 | 41K | 13.7K | 25 | flat (US is the top country, 30%) | Main keyword (best audience fit) |
+| retirement planning at 50 | 32K | – | 28 | +58% | Main keyword |
+| retirement regrets | 43K | – | 23 | +73% | Main keyword (idea 4) |
+| retirement planning mistakes | 20K | – | 38 | +41% | Supporting tag / second keyword |
+| retirement tax planning | 29K | – | 24 | flat | Only for decision-and-rule stories |
+
+Why "retirement planning" isn't a main keyword: the US search results belong to established CFP channels (Erin Talks Money, Nick Davis, Kevin Lum, Devin Carroll, Humphrey Yang), searchers want checklists and plans rather than stories, and only 16% of searches come from the US (Pakistan 18%, India 13%). One small CFP channel (John Rojas, 1.6K subs) did reach 83K views on it, so a breakout is possible but can't be planned on.
+
+Rule: one main keyword per video (title + description line 1, only where it reads naturally). "retirement planning", "retirement planning mistakes" and "retirement anxiety" go in the tags of every video. The ride target still picks the topic (SOP v2.5).
+
+Next video: idea 1 ("Why You Still Feel Poor With $800,000 Saved") uses "retirement savings" in the title and "retirement planning at 60" in the description and tags.

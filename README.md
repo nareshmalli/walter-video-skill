@@ -6,7 +6,7 @@ My agent skill that I use every week to make real YouTube videos, not AI slop.
 
 Making a faceless channel that grows is hard. Tools like "AI video generators" and one-click script writers try to help by owning the whole process. But while doing so, they take away your control, copy what everyone else is making, and put wrong numbers in front of viewers who trust you with their money.
 
-This skill is small, easy to adapt and built around one channel's SOP. It works with any model that runs in Claude Code. It's based on a real operating manual: 6 locked series, a 6-check idea gate, audience listening (vidIQ comments + Reddit), an emotion map, a fixed script structure and a mandatory fact-check. It's also updated with lessons from real published videos. Hack around with it. Make it your own. Enjoy.
+This skill is small, easy to adapt and built around one channel's SOP. It works with any model that runs in Claude Code. It's based on a real operating manual: one main content lane with suggested-first rules, a 13-step idea gate, audience listening (vidIQ comments + Reddit), an emotion map, a fixed script structure and a mandatory fact-check. It's also updated with lessons from real published videos. Hack around with it. Make it your own. Enjoy.
 
 ---
 
@@ -105,7 +105,7 @@ It's the step I run most. It stops and waits for you to choose, because the topi
 **The Fix:**
 
 - `/walter-video visuals` prefixes every Google Flow scene prompt with the locked Walter prompt, adds a new scene every 5–8 seconds, and puts every spoken number on screen.
-- `/walter-video thumbnail` makes two A/B versions with one concept that shows the conflict, not just the subject. Walter is labelled "YOU", there are 2–4 words of text, and the mood is set by series.
+- `/walter-video thumbnail` makes two A/B versions with one concept that shows the conflict, not just the subject. Walter is labelled "YOU", there are 2–4 words of text, and the mood is set by the story type.
 - Hard "never use" rules keep Walter visually distinct from competitor mascots.
 
 ### #5: Publish And Forget
@@ -116,7 +116,7 @@ It's the step I run most. It stops and waits for you to choose, because the topi
 
 **The Problem.** Most creators upload and move on, so the channel never learns.
 
-**The Fix:** `/walter-video review` runs the 1-hour, 48-hour, day-7 and day-28 checks. It applies **3-strike** (3 declining videos pauses a series) and **double-up** (a video over 3× the median gets a sequel within 14 days). Results are logged to `tracker.csv`.
+**The Fix:** `/walter-video review` runs the 1-hour, 48-hour, day-7 and day-28 checks. It applies the **lane check** (3 videos in a row with 0 suggested views triggers a review) and **double-up** (a video over 3× the median gets a sequel within 14 days). Results are logged to `tracker.csv`.
 
 ---
 
@@ -128,13 +128,13 @@ YouTube fundamentals matter more than ever in the AI age: real demand, a distinc
 
 ## Reference
 
-One skill, ten modes (SOP v2.4). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
+One skill, ten modes (SOP v2.5). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
 
 ### Commands
 
 | Command | What it does |
 |---|---|
-| `/walter-video idea` | Runs the idea gate on a topic, or makes gated ideas for a series (default 5), and adds them to the backlog. Add a series letter (`idea F`) to work on one series. |
+| `/walter-video idea` | Runs the idea gate on a topic, or makes gated ideas in the main lane (default 5), each with a ride target, and adds them to `backlog.md`. |
 | `/walter-video pain <topic>` | Pain points, audience listening and an emotion map for a locked idea |
 | `/walter-video outlier <topic>` | Teardown of the strongest outlier video for that idea |
 | `/walter-video package <topic>` | Packaging lock: title + 2 alternates and thumbnails A/B, written **before** the script |
@@ -153,7 +153,7 @@ Each video gets its own folder: `videos/YYYY-MM-DD-<slug>/`
 
 | File | Use it for |
 |---|---|
-| `00-brief.md` | Series, bias, trap, keyword, idea-gate results |
+| `00-brief.md` | Ride target, bias, trap, keyword, idea-gate results |
 | `00-pain-points.md` | Audience pain points, the gap, where they go in the script |
 | `00-outlier.md` | Teardown of the strongest outlier |
 | `01-script.md` | The full script with on-screen notes, checklist and loop map |
@@ -177,7 +177,7 @@ Plus, in the channel root: `channel-state.md` (video number, averages, last bias
 Running a different channel? Fork it and edit these sections of `walter-video/SKILL.md`:
 
 1. **Identity**: promise, viewer, narrator, cast, tone, payoff line
-2. **Series**: your own title frames and keywords
+2. **Main lane**: your own lane, title formats and suggested-first rules
 3. **Bias and trap banks**: your niche's recurring themes
 4. **Locked character prompt**: your mascot's look
 5. **Fact-check sources**: the official sites your niche relies on

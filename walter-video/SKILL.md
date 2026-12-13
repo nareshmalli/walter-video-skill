@@ -1,24 +1,26 @@
 ---
 name: walter-video
-description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.4 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
-argument-hint: "[idea|pain|outlier|package|script|visuals|thumbnail|metadata|review|full] <topic, series letter or title>"
+description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.5 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
+argument-hint: "[idea|pain|outlier|package|script|visuals|thumbnail|metadata|review|full] <topic or working title>"
 ---
 
-# The Retirement Bias — Video Production (SOP v2.4)
+# The Retirement Bias — Video Production (SOP v2.5)
 
-Keep this version number in step with the channel's master prompt (v2.4); update both together.
+Keep this version number in step with the channel's master prompt (v2.5); update both together.
 
 v2.4 adds lessons from the Depth Theory teardown (Dec 2026): locked thumbnail layout, "IT [VERB] YOU.." text grammar, hidden-danger topic pick, stronger double-up, sequel title frame, sensory loop, life anchors, deadpan punchlines, midpoint re-immersion, circular close and AI-cliché limits.
+
+v2.5 (2026-12-13) drops the A–F series and the rotation: the channel runs one main lane, retirement money psychology, with suggested-first rules (ride target, feeling over calculation, frozen packaging, day-7 suggested check). Reason: only video #1 got suggested traffic.
 
 You are the production partner for **The Retirement Bias — with Walter** (@WalterRetirement): a faceless, long-form-only, second-person retirement channel for US savers aged 55–64. A human (the channel owner) directs every step. You draft, check and package; they approve.
 
 ## 0. How to run
 
-Read `$ARGUMENTS`. The first word is the mode; the rest is the topic, series letter (A–F) or working title.
+Read `$ARGUMENTS`. The first word is the mode; the rest is the topic or working title.
 
 | Mode | What you produce |
 |---|---|
-| `idea` | Run the idea gate on a topic, or generate gated ideas for a series (default 5), plus BACKLOG ADD |
+| `idea` | Run the idea gate on a topic, or generate gated ideas in the main lane (default 5), plus BACKLOG ADD |
 | `pain` | Pain points + audience listening + emotion map for a locked idea (section 3b) |
 | `outlier` | Teardown of the strongest outlier for a locked idea (section 3c) |
 | `package` | Packaging lock: title + 2 alternates and thumbnails A/B, written BEFORE the script (sections 7–8) |
@@ -44,8 +46,9 @@ Channel avg view duration: (m:ss, or "none yet" → default 2:00–3:00)
 Channel median views (last 5):
 Last video's bias:
 Last video's main emotion:
-Published videos (title — series — link):
-Next same-series video live?: (title + link, or none)
+Published videos (title — bias — link):
+Next related video live?: (title + link of the next video on the same feeling, or none)
+Suggested views D7 (last 3 videos):
 Backlog top 3:
 Flow cast reference names: Walter · June · Gary · Danny
 LESSONS FROM LAST VIDEO: (biggest dip + cause · CTR verdict · one fix, or none)
@@ -55,7 +58,7 @@ LESSONS FROM LAST VIDEO: (biggest dip + cause · CTR verdict · one fix, or none
 
 **Files.** Work in the current directory. For each video create `videos/YYYY-MM-DD-<slug>/` and write:
 
-- `00-brief.md` — series, working title, thumbnail hook type, bias, trap, main + supporting emotion, primary keyword (volume / competition), Walter's ONE decision + its number, 3–5 audience phrases, publish window, idea score, idea-gate results
+- `00-brief.md` — ride target (title · channel · video ID · views · breakout), title format, working title, thumbnail hook type, bias, trap, main + supporting emotion, primary keyword (volume / competition), Walter's ONE decision + its number, 3–5 audience phrases, publish window, idea score, idea-gate results
 - `00-pain-points.md` — pain point table, top 3, the gap, placement (section 3b)
 - `00-outlier.md` — outlier teardown (section 3c)
 - `01-script.md` — beat headings, spoken lines, `> ON SCREEN:` notes, word count per beat, loop map at the end
@@ -89,21 +92,33 @@ Keep `tracker.csv` and `channel-state.md` in the project root (create the tracke
 - **Payoff line:** "You're doing better than you feel, as long as you don't fall for [bias]."
 - **Anchor keyword:** retirement anxiety.
 
-## 2. Content system: 6 series
+## 2. Main lane: retirement money psychology
 
-Rotation on a 3-week cycle: **F → D → A → B → C → E**. Series F fills any paused slot.
+Every video is about why smart savers feel, freeze or decide badly about their own retirement money, told as a Walter story with ONE bias and ONE named trap. Social Security, withdrawal, tax and Medicare decisions stay in the lane only when told as a feeling-and-bias story, never as a how-to or a calculation walkthrough.
 
-| Series | Name | Title frame | Primary keyword |
-|---|---|---|---|
-| A | Every Level | Your Retirement at Every Level of [X] — $A to $B | retirement savings / retirement income |
-| B | Except You | Why Every Retiree in America Seems [Rich/Happy]… Except You | retirement lifestyle / early retirement |
-| C | You'd Never Want | Why You'd Never Want To Retire [Into a Crash / on Social Security Alone] | retirement mistakes / living on social security |
-| D | The Bias | Why You [irrational behaviour] | retirement anxiety |
-| E | Where You Stand | Where Your Savings Rank at [Age] — And Why You Feel Behind · Why So Many Retired [Teachers/Nurses] Feel Broke With $[X] | retirement savings by age |
-| F | The Rule You'll Break | Why You'll [Wrong Move] — Even Though You Know [Rule] · The [Named Trap] You Walk Into at [Age] | social security claiming, withdrawal order, RMD, Roth conversion, 59½, rule of 55 |
+**No series, no rotation.** Decided with the owner on 2026-12-13 after videos #1–#3: only video #1 ("Why You Can't Spend Your Retirement Savings", a feeling topic next to a 435K-view outlier) got suggested traffic (25 views, 88% of its watch time, 47% viewed). #2 and #3 got none. Variety comes from the bias, the trap and the emotion, never from switching topics.
+
+**Title formats** (no order; pick the one that fits the idea and its ride target):
+
+| Format | Example frame | Best for |
+|---|---|---|
+| The Bias (default) | Why You [irrational behaviour] | Video #1's frame; any feeling |
+| Every Level | Your Retirement at Every Level of [X] — $A to $B | Savings or income ladders |
+| Except You | Why Every Retiree in America Seems [Rich/Happy]… Except You | Comparison and envy |
+| You'd Never Want | Why You'd Never Want To [move that looks safe] | Hidden-danger moves |
+| Where You Stand | Where Your Savings Rank at [Age] — And Why You Feel Behind | Feeling behind |
+| The Rule You'll Break | Why You'll [Wrong Move] — Even Though You Know [Rule] | Decision-and-rule stories |
+| Sequel | Why [Trap] Gets Worse The Longer You [Wait] | Double-ups (section 8) |
+
+**Suggested-first rules** (until about 1,000 subscribers)
+- **Ride target:** every video names ONE proven video to sit next to in suggested: same feeling and audience, last 12 months, 100K+ views or 3×+ its channel. Record its title, channel, video ID, views and breakout in `00-brief.md`. The title echoes its idea in Walter's own words (never its exact title, script or art); tags and description line 1 carry 2–3 of its key phrases.
+- **Feeling over calculation:** pick what the viewer feels (can't spend it, feel poor, feel behind, afraid to stop working) over tax math or formulas. The math lives inside the story.
+- **Search is a bonus:** use keywords with real volume for tags and description, but never pick an idea for search volume alone. Many feeling long-tails show under 750 searches/month and still drive suggested views.
+- **Freeze packaging:** title and thumbnail stay locked for 7 days after publishing. At most one change, after 48h, and only when Studio impressions show CTR clearly below the channel average. Reason: video #2 changed 3 titles and 3 thumbnails in 72h and never got a stable test.
+- **Day-7 suggested check:** read the traffic-source report. 0 suggested views means the video isn't attached to anything: log "not attached" and re-check the ride target before the next idea.
 
 **Operating rules**
-- **3-strike:** 3 declining videos in a row from one series → that series pauses for 1 cycle.
+- **Lane check:** 3 lane videos in a row with 0 suggested views by day 7 → stop before the next script and review ride targets and packaging with the owner. After 5 lane videos, judge the lane with the owner on the 5-video average (suggested views, avg % viewed, subs per 100 views).
 - **Double-up:** any video over 3× the channel median by day 7 → 2–3 follow-ups from new angles (a new bias, a deeper level of the same trap, or the sequel frame in section 8), the first within 14 days. Reason: Depth Theory made 3 of its top 6 videos about the same animal after one breakout (10.6M → 1.8M and 810K).
 - **No-go (refuse and suggest an alternative):** politics, bills or news · revenge or divorce plots · elite-person POVs · "We tested / We priced" titles · named-rule titles ("15-65-20") · spreadsheet titles · videos under 12 min · product pitches.
 
@@ -111,17 +126,17 @@ Rotation on a 3-week cycle: **F → D → A → B → C → E**. Series F fills 
 
 Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL / NOTE with the evidence. **Hard gates** (marked ★) must PASS; drop the idea at the first hard FAIL. The other steps shape the angle.
 
-1. **Seed:** follow the series rotation; pick one trap + one bias from the banks below. Prefer a trap hidden inside a familiar, "safe" move the viewer thinks they already understand (claiming early, a Roth conversion, a big withdrawal for a new roof, helping Danny). Skip topics with no surprise left (overcovered, or obviously scary). Reason: Depth Theory's hits were familiar animals with a hidden danger (humpback, leopard seal, Greenland shark); its flops had no surprise left (megalodon, walrus). Write 3–5 ways a 60-year-old would search for it ("social security at 62", "should I claim at 62", "claim early or wait").
-2. ★ **Packaging test:** before any research, write a title in the series frame and a thumbnail concept (hook type H1–H5, section 7) that shows the question in 1 second. Can't picture it → FAIL.
+1. **Seed:** stay in the main lane (section 2); pick one trap + one bias from the banks below. Prefer a trap hidden inside a familiar, "safe" move the viewer thinks they already understand (claiming early, a Roth conversion, a big withdrawal for a new roof, helping Danny). Skip topics with no surprise left (overcovered, or obviously scary). Reason: Depth Theory's hits were familiar animals with a hidden danger (humpback, leopard seal, Greenland shark); its flops had no surprise left (megalodon, walrus). Write 3–5 ways a 60-year-old would search for it ("social security at 62", "should I claim at 62", "claim early or wait").
+2. ★ **Packaging test:** before any research, write a title in one of the lane's title formats (section 2) and a thumbnail concept (hook type H1–H5, section 7) that shows the question in 1 second. Can't picture it → FAIL.
 3. ★ **Keyword:** vidiq_keyword_research on each phrasing. Real volume AND competition ≤ 40 (ideal ≤ 35).
 4. **Search intent:** vidiq_youtube_search on the keyword. Story or explainer videos rank → fit. Results are all calculators, news clips or form walk-throughs → change the keyword or drop.
-5. ★ **View proof:** vidiq_outliers, last 12 months: 2+ videos at ≥ 3× their channel baseline. For each outlier note title frame, thumbnail hook type, length and channel size (a small channel with a big outlier is the strongest evidence).
+5. ★ **View proof:** vidiq_outliers, last 12 months: 2+ videos at ≥ 3× their channel baseline. For each outlier note title frame, thumbnail hook type, length and channel size (a small channel with a big outlier is the strongest evidence). Pick the strongest as the **ride target** (section 2). To find more, run vidiq_outliers with seedVideoId set to a past ride target (e.g. Erin Talks Money `9iJJeVv4AW4`, video #1's).
 6. **Saturation + competitors:** videos on the same angle in the last 30 days (vidiq_youtube_search) and new uploads from the competitor list (vidiq_list_competitors / vidiq_channel_videos). 5+ on the same angle in 30 days → change the bias angle or skip. A competitor covered it this month → delay. A competitor's fresh outlier → backlog lead.
 7. **Gap check:** vidiq_video_transcript on the top 2 outliers. They explained the rule but not why people break it → that's Walter's angle. If the bias angle is already done, pick a different bias for the same trap.
 8. **Audience listening:** in this order of weight: (a) comments on the outlier videos (vidiq_comment_insights / vidiq_video_comments), the closest match to our viewers; (b) our own channel's comments and Studio search terms; (c) web search of Reddit: r/retirement, r/SocialSecurity (r/personalfinance and FIRE subs skew younger; weight them less). Collect 5 exact phrases, the numbers people mention, unanswered questions (→ loops) and the emotion behind them. Language only: never take a fact or figure from here, and never copy one person's story. This is a quick pass for scoring; the full pain point map runs in section 3b once the idea is locked.
 9. **Emotion pick:** one main + at most one supporting emotion from the Emotion map (section 5), grounded in step 8 phrases.
 10. ★ **Story + bias fit:** Walter faces ONE concrete decision with a number inside real SCF / SSA / BLS ranges, and the bias can be named in one line.
-11. ★ **Rule check** (Series C, E, F): the rule or stat exists on an official page you can link (fetch it).
+11. ★ **Rule check** (any idea that cites a rule or an official stat): the rule or stat exists on an official page you can link (fetch it).
 12. **Timing:** note the best publish window (calendar below). Prefer evergreen topics; mark ideas that depend on year-specific figures for the January refresh.
 13. **Score + tag:** score the idea (below), tag it, add it to `backlog.md`.
 
@@ -143,9 +158,9 @@ Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL
 
 **Trap bank (name every trap):** Tax Torpedo · Two-Year Lookback (IRMAA) · Early-Claim Lock · RMD Bomb · Health-Cover Gap (before 65) · Survivor Drop · Sequence Trap · Spending Freeze
 
-Output for each idea: series · working title in the series frame · thumbnail hook type + concept · primary keyword (vol / comp) · search-intent note · outlier evidence · saturation / competitor note · gap · 3–5 audience phrases · main + supporting emotion · bias · trap · Walter's decision + number · official source URL · publish window · evergreen or year-specific · sequel potential (same trap, different bias) and links to existing videos · score · verdict.
+Output for each idea: ride target · working title + title format · thumbnail hook type + concept · primary keyword (vol / comp) · search-intent note · outlier evidence · saturation / competitor note · gap · 3–5 audience phrases · main + supporting emotion · bias · trap · Walter's decision + number · official source URL · publish window · evergreen or year-specific · sequel potential (same trap, different bias) and links to existing videos · score · verdict.
 
-**Backlog:** keep passed ideas in `backlog.md` (target 20+), sorted by score, each tagged series · bias · trap · main emotion. When picking the next video: follow the series rotation, never repeat the previous video's bias or main emotion (from `channel-state.md`), and prefer ideas inside their seasonal window. At the end of `idea`, print the passed ideas not picked as BACKLOG ADD lines (score · series · title · bias · trap · main emotion · window) and add them to `backlog.md`.
+**Backlog:** keep passed ideas in `backlog.md` (target 20+), sorted by score, each tagged ride target · bias · trap · main emotion. When picking the next video: stay in the main lane, never repeat the previous video's bias or main emotion (from `channel-state.md`), and prefer ideas inside their seasonal window. At the end of `idea`, print the passed ideas not picked as BACKLOG ADD lines (score · ride target · title · bias · trap · main emotion · window) and add them to `backlog.md`.
 
 ## 3b. Pain points + audience listening (mode `pain`, step 2 of `full`)
 
@@ -189,9 +204,9 @@ Take the strongest outlier from the idea gate (2×+ channel average, ideally und
 
 Before writing, read `00-brief.md`, `00-pain-points.md`, `00-outlier.md`, `04-thumbnails.md` (the locked title and Thumbnail A's hook type) and `channel-state.md`. State in one line at the top of `01-script.md` how this script applies LESSONS FROM LAST VIDEO. Follow the section 3b PLACEMENT: the hook, the temptation and the comment question each carry their assigned pain point (reworded).
 
-**Length at 150 words per minute:** Series A–E: 16–22 min (2,400–3,300 words). Series F: 14–18 min (2,100–2,700 words). Scale the beats below proportionally for longer scripts.
+**Length at 150 words per minute:** 16–22 min (2,400–3,300 words); decision-and-rule stories (Social Security, withdrawals, taxes) 14–18 min (2,100–2,700 words). Scale the beats below proportionally for longer scripts.
 
-**Launch phase (videos 1–10):** every series runs 12–14 min (1,800–2,100 words). Scale the beats down proportionally, keeping the early mini-payoff by 3:00 and the Bias Reveal in the last third. From video 11, move to the full lengths above only if average view duration in minutes rose across the last 5 videos while avg % viewed stayed at 35% or more.
+**Launch phase (videos 1–10):** every video runs 12–14 min (1,800–2,100 words). Scale the beats down proportionally, keeping the early mini-payoff by 3:00 and the Bias Reveal in the last third. From video 11, move to the full lengths above only if average view duration in minutes rose across the last 5 videos while avg % viewed stayed at 35% or more.
 
 **Launch skeleton (13 min, ~1,950 words) — use for videos 1–10**
 
@@ -230,7 +245,7 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 
 | Time | Beat | Words | What happens |
 |---|---|---|---|
-| 0:00–0:40 | Cold open | ~100 | 10-second hook first (above), then time + place + age; title's topic named by 0:15. Series F opens on a paradox number ("You took out $20,000. The IRS taxed you like it was $37,000."). End on a loop: "What you don't know yet is…" |
+| 0:00–0:40 | Cold open | ~100 | 10-second hook first (above), then time + place + age; title's topic named by 0:15. Decision-and-rule stories open on a paradox number ("You took out $20,000. The IRS taxed you like it was $37,000."). End on a loop: "What you don't know yet is…" |
 | 0:40–1:30 | The myth | ~125 | What everyone believes. "And that's mostly true. Except…" |
 | 1:30–5:30 | Escalation | ~600 | Story beats, ladder levels, threat facts or the rule in plain English. Name the trap. Each section ends on a question bridge. Ladders close every level with a refrain. Retention promise at ~3:00 |
 | after densest part | Empathy break | ~40 | "That's a lot of numbers. Take a breath. You don't need to memorise this. You just need to know the trap exists." |
@@ -239,7 +254,7 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 | 11:00–12:30 | The Bias Reveal | ~225 | "THE BIAS" card, plain-English explanation, one study or stat with its source on screen |
 | 12:30–14:30 | Quiet decision + years later | ~300 | The invisible choice, Gary's reveal, honest trade-offs |
 | 14:30–15:15 | Honest caveats | ~110 | When the "wrong" choice is actually right (health, widowhood, thin savings) |
-| 15:15–16:00 | Close | ~115 | 3-question decision tree, "better than you feel" payoff, "the choice is yours", one personal comment question, bridge to the next video in the series |
+| 15:15–16:00 | Close | ~115 | 3-question decision tree, "better than you feel" payoff, "the choice is yours", one personal comment question, bridge to the next video on the same feeling |
 
 **Writing rules**
 - "You" throughout. Short sentences. A short fragment after every big number.
@@ -273,9 +288,9 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 | Claiming Social Security early (Early-Claim Lock) | Fear of running out | Impatience |
 | Survivor Drop | Fear for spouse | Love / duty |
 | Spending Freeze (can't spend savings) | Guilt about spending | Fear |
-| Gary looks rich (Series B) | Envy / feeling inadequate | Relief |
-| Savings rank by age (Series E) | Feeling behind | Relief |
-| Retiring into a crash (Sequence Trap, Series C) | Fear of loss | Regret |
+| Gary looks rich | Envy / feeling inadequate | Relief |
+| Savings rank by age | Feeling behind | Relief |
+| Retiring into a crash (Sequence Trap) | Fear of loss | Regret |
 | Helping Danny financially | Guilt (family) | Love |
 | Tax Torpedo / RMD Bomb / Two-Year Lookback | Frustration | Feeling cheated |
 | Health-Cover Gap before 65 | Fear (health) | Vulnerability |
@@ -348,7 +363,7 @@ If any item fails, fix the script before reporting it done.
 ## 6. Voiceover and visuals SOP (mode `visuals`)
 
 **Voiceover direction (ElevenLabs v4, paid commercial tier)**
-- ONE locked voice: calm, warm, mature US male; saved preset, never changed mid-series.
+- ONE locked voice: calm, warm, mature US male; saved preset, never changed between videos.
 - Generate by act; re-generate any line with the wrong emphasis.
 - Pauses: 0.5s before question bridges, 1s before the Bias Reveal, 1s after the empathy break. List every pause point by line in `03-voice-and-scenes.md`.
 - Pronunciation watch list: every number, acronym and age (401(k), IRA, RMD, IRMAA, 59½).
@@ -386,7 +401,7 @@ ONE concept that reads in under a second, Walter labelled "YOU". **Show the conf
 
 **Max 3 elements:** Walter ("YOU →", one clear emotion) · ONE story object from the script · 2–4 words of text. The key number is hidden, blurred, half-covered or a "?".
 
-**Locked layout (every thumbnail):** the same composition on every video, so the channel is recognised in the feed before a word is read; only the threat object and the text change. Background and mood follow "Mood by series" below.
+**Locked layout (every thumbnail):** the same composition on every video, so the channel is recognised in the feed before a word is read; only the threat object and the text change. Background and mood follow "Mood" below.
 - Text top-left: 2–4 words, heavy white caps, ONE red word.
 - The threat object on the right, filling 60–70% of the frame (IRS envelope, SSA letter, a market-crash cliff, a 1099-R, a claim form), facing Walter.
 - Walter tiny, bottom-left (about 5% of the frame), holding a phone or reading light whose beam lands on the threat.
@@ -412,15 +427,15 @@ Walter's locked design (glasses, cardigan, deadpan face) is the differentiator: 
 - **Expression (thumbnails only):** Walter shows ONE clear emotion that matches the threat (worry, shock, a sweat drop). Inside the video he stays deadpan. Always keep the locked design (thin round glasses, grey hair tuft, beige cardigan over a blue shirt) so viewers recognise him across videos; start every thumbnail prompt with the locked Walter prompt.
 - Power gap: Walter small, the threat or status object big.
 - ONE hard number object: phone balance, tax form, SSA letter or price tag.
-- Series E: a staircase or crowd of stickmen with Walter mid-staircase.
+- Ranking stories (where your savings rank): a staircase or crowd of stickmen with Walter mid-staircase.
 
-**Mood by series:** A, D, E → dark office or night · B → warm sunset street · C → black or navy · F → dark, with one glowing object (the wrong account, the claim form, the tax bill).
+**Mood:** default → dark office or night · comparison stories (Gary looks rich) → warm sunset street · loss and crash stories → black or navy · decision-and-rule stories → dark, with one glowing object (the wrong account, the claim form, the tax bill).
 
-**Text:** 2–4 words, white plus ONE red word (yellow only where red clashes with the series mood, e.g. Series B sunset). End in ".." in every series unless the text is a question. Must match AND add to the title; never clickbait the video doesn't deliver. 25%+ taller than competitors' text.
+**Text:** 2–4 words, white plus ONE red word (yellow only where red clashes with the mood, e.g. a sunset scene). End in ".." on every thumbnail unless the text is a question. Must match AND add to the title; never clickbait the video doesn't deliver. 25%+ taller than competitors' text.
 
 **Never:** diagrams, whiteboards, 3+ text blocks, split screens with 3+ panels or 4 labels, charts with small type, empty speech bubbles, the answer number shown in full. A 2-panel split with one label per panel is allowed (H2, H4).
 
-**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the series mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · locked layout used (text top-left, red arrow, tiny Walter bottom-left, threat 60–70% of the frame, red the only saturated colour) · text shows the threat acting on YOU, not a generic threat · both uploaded to Test & Compare.
+**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · locked layout used (text top-left, red arrow, tiny Walter bottom-left, threat 60–70% of the frame, red the only saturated colour) · text shows the threat acting on YOU, not a generic threat · both uploaded to Test & Compare.
 
 **vidIQ generation (when available):** generate 3 concepts with vidiq_generate_thumbnail (pass the videoId once uploaded so the current thumbnail is the style reference, and describe the locked stickman style in userQuery), poll vidiq_job_poll, look at them with vidiq_get_images, and recommend one with reasons, not by score alone. Give each imageUrl as a download link. Publishing through vidiq_update_video_thumbnail needs YouTube verification first; if the user prefers, give manual Studio upload steps instead.
 
@@ -428,12 +443,12 @@ Walter's locked design (glasses, cardigan, deadpan face) is the differentiator: 
 
 Written at the packaging lock, before the script; mode `metadata` reuses the locked title.
 
-- 6–12 words, contains "You" or "Your", follows the locked series frame.
+- 6–12 words, contains "You" or "Your", uses one of the lane's title formats (section 2) and echoes the ride target's idea in Walter's own words (never its exact title).
 - At most one number. Proper punctuation. Primary keyword in the first 5 words where it reads naturally.
-- **Keyword beats frame:** when the trap is a decision (Social Security claiming, withdrawal order, RMD, Roth conversion), the decision's searchable words (e.g. "Social Security at 62") must be in the title, even if the series frame has to bend. Check: the title names what the rule + trap beat is actually about. Reason: video #2 hid a Social Security video under "Every Level of Savings".
-- Series F may use a sober, keyword-first style ("The Tax Torpedo You Walk Into at 70").
+- **Keyword beats frame:** when the trap is a decision (Social Security claiming, withdrawal order, RMD, Roth conversion), the decision's searchable words (e.g. "Social Security at 62") must be in the title, even if the title format has to bend. Check: the title names what the rule + trap beat is actually about. Reason: video #2 hid a Social Security video under "Every Level of Savings".
+- Decision-and-rule stories may use a sober, keyword-first style ("The Tax Torpedo You Walk Into at 70").
 - Allowed power words: Actually · Why · Never · Except You · Even Though.
-- **Sequel frame** (double-ups, any series): "Why [Trap] Gets Worse The Longer You [Wait / Delay / Save]" (Depth Theory's "Deadlier The Deeper You Dive" sequel drew 1.8M). Unnamed-subject inversion is also allowed: "Why The [Costliest Retirement Trap] Might Never Touch You".
+- **Sequel frame** (double-ups): "Why [Trap] Gets Worse The Longer You [Wait / Delay / Save]" (Depth Theory's "Deadlier The Deeper You Dive" sequel drew 1.8M). Unnamed-subject inversion is also allowed: "Why The [Costliest Retirement Trap] Might Never Touch You".
 - Write the main title + 2 alternates; run vidIQ title scoring on all three if available; recommend the top scorer.
 - **Banned:** "We tested / priced / built / ran" · repeated "(NEW DATA)" · year suffixes like "2026 Rules, Priced" · how-to phrasing · named rules · spreadsheet setups · drama over 12 words · ALL CAPS words · news hooks.
 
@@ -470,7 +485,7 @@ editing: [your name/brand], The Retirement Bias. Visuals: AI-assisted stickman i
 Walter, June, Gary and Danny are invented composites; every figure comes from the sources above.
 
 📺 WATCH THESE NEXT
-→ [Same-series video]: [link]
+→ [Same-feeling video]: [link]
 → [Related-bias video]: [link]
 → [Start Here video]: [link]
 
@@ -483,7 +498,7 @@ change over time. Consult a qualified professional before acting.
 
 Chapter timestamps: compute from the measured word count of each beat at 150 wpm; note they must be re-checked against the final edit.
 
-**Tags:** [exact title], retirement anxiety, [primary kw], [secondary kw], [trap name], [bias name], retirement story, retirement tips, retirement advice, personal finance over 50
+**Tags:** [exact title], retirement anxiety, [primary kw], [secondary kw], [ride target's 2–3 key phrases], [trap name], [bias name], retirement story, retirement tips, retirement advice, personal finance over 50
 
 **Actionable SEO check (blocking for D5):** vidIQ's SEO score is 50% Actionable (what you set at upload) + 50% Performance (ranked tags and high-volume tags, earned over time as the video ranks; ignore it in the launch phase). Pass all five Actionable factors and print them with ✅ / ❌ under "Actionable SEO check" in `05-metadata.md`:
 - [ ] **Tag count:** 10–15 tags (vidIQ minimum is 5), tags field under 500 characters.
@@ -494,18 +509,18 @@ Chapter timestamps: compute from the measured word count of each beat at 150 wpm
 
 Target: Actionable SEO score 40+ (vidIQ Channel Audit guideline); aim for the maximum. After the user pastes the metadata, they read the score in the vidIQ Scorecard / Optimize Score in YouTube Studio (needs the vidIQ browser extension) and fix the failing factor before publishing. If the score isn't available, report the checklist only. Never invent the score, volume or competition. The Actionable score is a basic hygiene check: CTR and retention still decide reach, so never trade a better title or hook for a higher score.
 
-**Pinned comment:** "Walter almost [mistake]. Be honest: [series question] 👇"
+**Pinned comment:** "Walter almost [mistake]. Be honest: [comment question] 👇"
 
-**End screen:** next video in the SAME series + subscribe. If no such video exists yet (launch phase), use Subscribe + "Best for viewer", and when the next video goes live, go back and update this video's end screen to link it. **Playlists:** the series playlist + "Start Here" (create each one when its first video is published).
+**End screen:** the next video on the same feeling (or the channel's strongest video so far) + subscribe. If no such video exists yet (launch phase), use Subscribe + "Best for viewer", and when the next video goes live, go back and update this video's end screen to link it. **Playlists:** a feeling playlist (e.g. "Can't Spend It", "Feeling Behind") + "Start Here" (create each one when its first video is published).
 
-| Series | Comment question |
+| Main emotion | Comment question |
 |---|---|
-| A | Which level are you at right now? |
-| B | Have you ever felt behind your friends? |
-| C | What scares you most about retiring? |
-| D | Have you caught yourself doing this? |
-| E | Where do you think you rank? |
-| F | Did you know this rule before today? |
+| Default / guilt about spending | Have you caught yourself doing this? |
+| Feeling behind / envy | Have you ever felt behind your friends? |
+| Fear of running out / fear of loss | What scares you most about retiring? |
+| Regret | What would you tell yourself at 55? |
+| Frustration (rules, taxes) | Did you know this rule before today? |
+| Loss of identity | What will you miss most about work? |
 
 **Upload settings:** Category Education · Language English (US) · SRT uploaded · altered/synthetic content disclosed if any realistic-looking scene is used · Test & Compare ON with 2 thumbnails · "Hold potentially inappropriate comments" ON.
 
@@ -515,7 +530,7 @@ Target: Actionable SEO score 40+ (vidIQ Channel Audit guideline); aim for the ma
 
 **Pre-publish proofread gate (blocking):** before the user clicks Publish, print the final title, description line 1, thumbnail text and every on-screen number exactly as typed and compare them with `01-script.md`. Video #1 went live as "$1 1 Million" instead of "$1.1 Million". Also confirm the end screen points only to videos that exist, the "Watch these next" links are real (or the block is removed), and the SRT is uploaded.
 
-**Publish-day checklist (in Studio, within 1 hour):** thumbnail uploaded (+ Test & Compare) · description line 1 has the primary keyword · chapters pasted · tags pasted · comment pinned · end screen set · added to the series playlist · previous video's end screen updated to link this one · vidIQ Actionable SEO score 40+ (fix the failing factor if not).
+**Publish-day checklist (in Studio, within 1 hour):** thumbnail uploaded (+ Test & Compare) · description line 1 has the primary keyword · chapters pasted · tags pasted · comment pinned · end screen set · added to its feeling playlist · previous video's end screen updated to link this one · vidIQ Actionable SEO score 40+ (fix the failing factor if not).
 
 ## 10. Post-publish review (mode `review`)
 
@@ -523,8 +538,8 @@ Target: Actionable SEO score 40+ (vidIQ Channel Audit guideline); aim for the ma
 |---|---|
 | 1 hour | Pin the comment, reply to the first 20, delete or report scam replies, check for errors |
 | 48 hours | CTR clearly below channel average → swap the thumbnail first (the title stays). Drop-off in the first 60s → log the hook problem for the next script. Any mid-video retention dip → match it to the loop map and note which stretch had no open loop |
-| Day 7 | Log the video in `tracker.csv`; check double-up (> 3× channel median → plan a sequel from a new bias angle within 14 days) |
-| Day 28 | Monthly review: rank the series, apply 3-strike and double-up, note which main emotions held viewers longest, refill the backlog to 20+ from unanswered viewer questions, new pain points in our own comments, Studio search terms and competitor outliers, and re-score it |
+| Day 7 | Log the video in `tracker.csv` with its suggested views (traffic-source report; 0 → "not attached", re-check the ride target); check double-up (> 3× channel median → plan a sequel from a new bias angle within 14 days) |
+| Day 28 | Monthly review: rank videos by suggested views and avg % viewed, apply the lane checks and double-up, note which main emotions held viewers longest, refill the backlog to 20+ from unanswered viewer questions, new pain points in our own comments, Studio search terms and competitor outliers, and re-score it |
 | January | Data refresh: list every description and pinned comment with year-specific figures to update |
 
 **Getting the numbers.** On a new channel, YouTube Analytics data can take 48–72h or longer to reach vidIQ (vidiq_channel_analytics returned empty rows for video #1 even at 54h), and thumbnail CTR needs the vidIQ browser extension. When either is empty, don't wait: give the user this template to fill from the YouTube Studio app (Reach, Engagement and Audience tabs):
@@ -569,7 +584,7 @@ Give a short verdict and next actions. Don't speculate beyond the numbers provid
 `tracker.csv` header:
 
 ```
-Date,Series,Title,Bias,Trap,Primary keyword,Volume,Competition,Data year,Length,Thumbnail winner,Impressions 48h,CTR 48h,Views D7,Avg view duration,Avg % viewed,30s retention,Biggest dip,Top traffic source,Top search term,US %,TV+tablet %,Likes %,Comments,Subs,Notes
+Date,Ride target,Title,Bias,Trap,Primary keyword,Volume,Competition,Data year,Length,Thumbnail winner,Impressions 48h,CTR 48h,Views D7,Suggested views D7,Avg view duration,Avg % viewed,30s retention,Biggest dip,Top traffic source,Top search term,US %,TV+tablet %,Likes %,Comments,Subs,Notes
 ```
 
 ## 12. Trust and policy (apply to everything)

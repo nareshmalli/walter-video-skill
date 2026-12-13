@@ -128,7 +128,7 @@ YouTube fundamentals matter more than ever in the AI age: real demand, a distinc
 
 ## Reference
 
-One skill, ten modes (SOP v2.3). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
+One skill, ten modes (SOP v2.4). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
 
 ### Commands
 

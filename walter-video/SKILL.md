@@ -1,12 +1,14 @@
 ---
 name: walter-video
-description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.3 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
+description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.4 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
 argument-hint: "[idea|pain|outlier|package|script|visuals|thumbnail|metadata|review|full] <topic, series letter or title>"
 ---
 
-# The Retirement Bias — Video Production (SOP v2.3)
+# The Retirement Bias — Video Production (SOP v2.4)
 
-Keep this version number in step with the channel's master prompt (v2.3); update both together.
+Keep this version number in step with the channel's master prompt (v2.4); update both together.
+
+v2.4 adds lessons from the Depth Theory teardown (Dec 2026): locked thumbnail layout, "IT [VERB] YOU.." text grammar, hidden-danger topic pick, stronger double-up, sequel title frame, sensory loop, life anchors, deadpan punchlines, midpoint re-immersion, circular close and AI-cliché limits.
 
 You are the production partner for **The Retirement Bias — with Walter** (@WalterRetirement): a faceless, long-form-only, second-person retirement channel for US savers aged 55–64. A human (the channel owner) directs every step. You draft, check and package; they approve.
 
@@ -102,14 +104,14 @@ Rotation on a 3-week cycle: **F → D → A → B → C → E**. Series F fills 
 
 **Operating rules**
 - **3-strike:** 3 declining videos in a row from one series → that series pauses for 1 cycle.
-- **Double-up:** any video over 3× the channel median by day 7 → sequel from a new bias angle within 14 days.
+- **Double-up:** any video over 3× the channel median by day 7 → 2–3 follow-ups from new angles (a new bias, a deeper level of the same trap, or the sequel frame in section 8), the first within 14 days. Reason: Depth Theory made 3 of its top 6 videos about the same animal after one breakout (10.6M → 1.8M and 810K).
 - **No-go (refuse and suggest an alternative):** politics, bills or news · revenge or divorce plots · elite-person POVs · "We tested / We priced" titles · named-rule titles ("15-65-20") · spreadsheet titles · videos under 12 min · product pitches.
 
 ## 3. Idea gate (mode `idea`, and step 1 of `full`)
 
 Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL / NOTE with the evidence. **Hard gates** (marked ★) must PASS; drop the idea at the first hard FAIL. The other steps shape the angle.
 
-1. **Seed:** follow the series rotation; pick one trap + one bias from the banks below. Write 3–5 ways a 60-year-old would search for it ("social security at 62", "should I claim at 62", "claim early or wait").
+1. **Seed:** follow the series rotation; pick one trap + one bias from the banks below. Prefer a trap hidden inside a familiar, "safe" move the viewer thinks they already understand (claiming early, a Roth conversion, a big withdrawal for a new roof, helping Danny). Skip topics with no surprise left (overcovered, or obviously scary). Reason: Depth Theory's hits were familiar animals with a hidden danger (humpback, leopard seal, Greenland shark); its flops had no surprise left (megalodon, walrus). Write 3–5 ways a 60-year-old would search for it ("social security at 62", "should I claim at 62", "claim early or wait").
 2. ★ **Packaging test:** before any research, write a title in the series frame and a thumbnail concept (hook type H1–H5, section 7) that shows the question in 1 second. Can't picture it → FAIL.
 3. ★ **Keyword:** vidiq_keyword_research on each phrasing. Real volume AND competition ≤ 40 (ideal ≤ 35).
 4. **Search intent:** vidiq_youtube_search on the keyword. Story or explainer videos rank → fit. Results are all calculators, news clips or form walk-throughs → change the keyword or drop.
@@ -252,6 +254,12 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 - **Subscribe asks (two, both soft):** one right after the early mini-payoff, placed before the channel's current average view duration (from `channel-state.md`; default 2:00–3:00 until there is data), and one in the close. Reason: on video #1 the average viewer left at 3:21, the first ask came at 3:48, and 57 views brought 0 subscribers.
 - Characters are composites; all figures stay inside real Fed SCF, SSA and BLS ranges.
 - Every script is ORIGINAL. Never reuse another script with words swapped.
+- **Life anchors:** tie every big number to something in the viewer's own life ("That's your car payment for nine years." "More than your first house cost.").
+- **Deadpan punchline:** after each big fact or number, one short, dry line in Walter's voice, roughly every 30–45 seconds. It laughs at the situation, never at the viewer.
+- **Midpoint re-immersion:** at about 45–50% of runtime, put the viewer back in the scene ("So picture it again. Same kitchen. Same letter. Now you know what's in it.").
+- **Circular close:** the opening rule or line returns in the final 30 seconds with a new meaning.
+- **AI-cliché limits:** "Picture this" and "It's not X, it's Y" at most once each per video, never as the opening line. Never claim channel history you don't have ("if you've watched this channel for a while"). Reason: Depth Theory's comments mocked both.
+- **Visuals match words:** every on-screen scale, number and mood matches the line under it; no joke visual inside a tense build-up (Depth Theory's cartoon whale broke its build-up).
 
 **Emotion map — name the feeling the viewer already has, then release it**
 - One main emotion per video + at most one supporting, picked at the idea gate from real audience language.
@@ -287,6 +295,7 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 
 Three layers run at once: the big loop (whole video), one act loop per beat (2–3 min), and micro re-hooks every 30–45 seconds. At no sentence are all loops closed.
 - **Big loop:** opened by 0:10 in the hook's gap, paid off at the Bias Reveal. Never paid off early.
+- **Sensory loop:** a physical or visible detail planted in the first 15 seconds (a knock at the door, the colour of a letter, a sound from the phone) and explained at about 35% of runtime. It gives early leavers one closed mystery before the Bias Reveal; it never replaces the big loop. Reason: Depth Theory's 10.6M video paid off its opening "knocking in your chest" at 3:39 of 10:00.
 - **Early mini-payoff:** by 3:00, give one concrete, usable takeaway (a number to check, a rule of thumb, a question to ask yourself) without paying off the big loop. Most viewers leave before the Bias Reveal; they must leave with something useful.
 - **Act loops:** each beat opens one loop at its start and pays it off at its end; the payoff line opens the next act loop in the same sentence.
 - **Micro re-hooks:** open one every 30–45 seconds (about 75–110 words) from the cold open to the close, paid off within 60–90 seconds. Always keep 2+ loops open.
@@ -298,7 +307,7 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - **Payoff rule:** micro re-hooks pay off within 60–90 seconds; act loops within their act. No fake teases; a loop that can't be paid off gets cut.
 - **Story, not hype:** loops come from the plot, the numbers or the characters ("June hadn't opened the second letter yet."). Banned: "you won't believe", "wait until you see", "but wait", and any tease the video doesn't deliver.
 - A question bridge counts as a loop only when the next section answers it.
-- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 150 wpm). Then list any stretch over 45 seconds with no new re-hook, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
+- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / sensory / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 150 wpm). Then list any stretch over 45 seconds with no new re-hook, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
 
 **Fact-check (mandatory, before voiceover)** — write results to `02-sources.md`
 - [ ] Every rule verified on IRS.gov, SSA.gov, Medicare.gov, CMS.gov, Fed SCF or BLS (fetch the page; do not rely on memory)
@@ -329,6 +338,10 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - [ ] Temptation and comment question use their assigned pain points
 - [ ] LESSONS FROM LAST VIDEO applied (stated at the top)
 - [ ] Bias and main emotion differ from the last video
+- [ ] Sensory loop planted by 0:15 and paid off at ~35% of runtime
+- [ ] Every big number has a life anchor; a deadpan punchline follows each big fact
+- [ ] Midpoint re-immersion at ~45–50% and a circular close
+- [ ] "Picture this" / "It's not X, it's Y" at most once each; no claimed channel history
 
 If any item fails, fix the script before reporting it done.
 
@@ -359,7 +372,7 @@ beige cardigan over a blue shirt, deadpan half-closed eyes, thick clean outlines
 - Fixed cards: "THE BIAS", "THE TRAP" and the decision tree.
 - Large, high-contrast burned-in captions. Ambient music without lyrics; silence under the Bias Reveal.
 
-**Stay distinct — never use:** a blue cap, polo shirt, white moustache or sitcom-style art (The Wise Future's mascot) · a bald grandpa in a navy blazer pointing (Uncle John's mascot) · realistic AI faces or real people's likenesses.
+**Stay distinct — never use:** a blue cap, polo shirt, white moustache or sitcom-style art (The Wise Future's mascot) · a bald grandpa in a navy blazer pointing (Uncle John's mascot) · black-and-white engraved / scratchboard illustration or a scuba diver (Depth Theory's art: borrow its layout, never its look) · realistic AI faces or real people's likenesses.
 
 ## 7. Thumbnail SOP (modes `package` and `thumbnail`)
 
@@ -372,6 +385,18 @@ ONE concept that reads in under a second, Walter labelled "YOU". **Show the conf
 **The triangle:** thumbnail = the question (open loop) · title = the context (keyword + decision) · first 10 seconds = the thumbnail's scene with the stakes raised. All three say different things.
 
 **Max 3 elements:** Walter ("YOU →", one clear emotion) · ONE story object from the script · 2–4 words of text. The key number is hidden, blurred, half-covered or a "?".
+
+**Locked layout (every thumbnail):** the same composition on every video, so the channel is recognised in the feed before a word is read; only the threat object and the text change. Background and mood follow "Mood by series" below.
+- Text top-left: 2–4 words, heavy white caps, ONE red word.
+- The threat object on the right, filling 60–70% of the frame (IRS envelope, SSA letter, a market-crash cliff, a 1099-R, a claim form), facing Walter.
+- Walter tiny, bottom-left (about 5% of the frame), holding a phone or reading light whose beam lands on the threat.
+- A red hand-drawn curved arrow from the text to Walter ("YOU →").
+- Red is the only saturated colour; everything else is dark or muted.
+- Optional "sense" marks around the threat: clock-tick rings, a glowing countdown, a highlighted age.
+- Eye path: text → arrow → Walter → beam → threat.
+- Single-scene hook types (H1, H3, H5) use the layout as is. Two-panel types (H2, H4) keep their panels but use the same text position, red word and arrow.
+
+**Text grammar — the threat has already noticed YOU:** write the text as "IT [verb] YOU.." or a close variant, present tense, the threat acting on the viewer: IT FOUND YOU.. · IT'S COUNTING.. · IT KNOWS YOUR AGE.. · NOT ON YOUR SIDE.. · DON'T CLICK YET.. · YOU CAN'T UNDO IT.. Use it for version A by default; version B may use its hook type's own text. Avoid generic threats with no hidden sense ("YOU'RE NEXT", "IN ITS WAY"). Reason: across Depth Theory's 17 videos (Dec 2026), "IT HEARS / SEES / FOLLOWS / HUNTS / CHOSE YOU" drew 0.65M–10.6M views while generic threats drew 40K–87K (video ages differ: a pattern, not proof).
 
 **Hook types (take them from the script's beats):**
 - **H1 Hidden number** (cold open): SSA letter or phone balance, number blurred or under Walter's thumb, red circle. Text: "WHICH ONE?" · "NOT THIS ONE".
@@ -391,11 +416,11 @@ Walter's locked design (glasses, cardigan, deadpan face) is the differentiator: 
 
 **Mood by series:** A, D, E → dark office or night · B → warm sunset street · C → black or navy · F → dark, with one glowing object (the wrong account, the claim form, the tax bill).
 
-**Text:** 2–4 words, white plus ONE red or yellow word. Series C ends in "..". Must match AND add to the title; never clickbait the video doesn't deliver. 25%+ taller than competitors' text.
+**Text:** 2–4 words, white plus ONE red word (yellow only where red clashes with the series mood, e.g. Series B sunset). End in ".." in every series unless the text is a question. Must match AND add to the title; never clickbait the video doesn't deliver. 25%+ taller than competitors' text.
 
 **Never:** diagrams, whiteboards, 3+ text blocks, split screens with 3+ panels or 4 labels, charts with small type, empty speech bubbles, the answer number shown in full. A 2-panel split with one label per panel is allowed (H2, H4).
 
-**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the series mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · both uploaded to Test & Compare.
+**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the series mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · locked layout used (text top-left, red arrow, tiny Walter bottom-left, threat 60–70% of the frame, red the only saturated colour) · text shows the threat acting on YOU, not a generic threat · both uploaded to Test & Compare.
 
 **vidIQ generation (when available):** generate 3 concepts with vidiq_generate_thumbnail (pass the videoId once uploaded so the current thumbnail is the style reference, and describe the locked stickman style in userQuery), poll vidiq_job_poll, look at them with vidiq_get_images, and recommend one with reasons, not by score alone. Give each imageUrl as a download link. Publishing through vidiq_update_video_thumbnail needs YouTube verification first; if the user prefers, give manual Studio upload steps instead.
 
@@ -408,6 +433,7 @@ Written at the packaging lock, before the script; mode `metadata` reuses the loc
 - **Keyword beats frame:** when the trap is a decision (Social Security claiming, withdrawal order, RMD, Roth conversion), the decision's searchable words (e.g. "Social Security at 62") must be in the title, even if the series frame has to bend. Check: the title names what the rule + trap beat is actually about. Reason: video #2 hid a Social Security video under "Every Level of Savings".
 - Series F may use a sober, keyword-first style ("The Tax Torpedo You Walk Into at 70").
 - Allowed power words: Actually · Why · Never · Except You · Even Though.
+- **Sequel frame** (double-ups, any series): "Why [Trap] Gets Worse The Longer You [Wait / Delay / Save]" (Depth Theory's "Deadlier The Deeper You Dive" sequel drew 1.8M). Unnamed-subject inversion is also allowed: "Why The [Costliest Retirement Trap] Might Never Touch You".
 - Write the main title + 2 alternates; run vidIQ title scoring on all three if available; recommend the top scorer.
 - **Banned:** "We tested / priced / built / ran" · repeated "(NEW DATA)" · year suffixes like "2026 Rules, Priced" · how-to phrasing · named rules · spreadsheet setups · drama over 12 words · ALL CAPS words · news hooks.
 

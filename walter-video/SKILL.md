@@ -1,12 +1,14 @@
 ---
 name: walter-video
-description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.5 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, scenes, A/B thumbnails, metadata pack, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
-argument-hint: "[idea|pain|outlier|package|script|visuals|thumbnail|metadata|review|full] <topic or working title>"
+description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.6 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, voiceover chunks, visual route, Google Flow Agent prompts, code build (FFmpeg, Remotion, three.js), A/B thumbnails, packaging file, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
+argument-hint: "[idea|pain|outlier|package|script|voice|route|flow|build|thumbnail|metadata|review|full] <topic or working title>"
 ---
 
-# The Retirement Bias — Video Production (SOP v2.5)
+# The Retirement Bias — Video Production (SOP v2.6)
 
-Keep this version number in step with the channel's master prompt (v2.5); update both together.
+Keep this version number in step with the channel's master prompt (v2.6); update both together.
+
+v2.6 (2026-12-17) adds the owner's production pipeline: plain script chunks, a visual-route choice, Google Flow Agent prompts with all four characters locked, a code build (FFmpeg, Remotion, three.js) done by Claude, one packaging file, and a Google Drive hand-off. Narration pace is now 140 wpm.
 
 v2.4 adds lessons from the Depth Theory teardown (Dec 2026): locked thumbnail layout, "IT [VERB] YOU.." text grammar, hidden-danger topic pick, stronger double-up, sequel title frame, sensory loop, life anchors, deadpan punchlines, midpoint re-immersion, circular close and AI-cliché limits.
 
@@ -25,17 +27,35 @@ Read `$ARGUMENTS`. The first word is the mode; the rest is the topic or working 
 | `outlier` | Teardown of the strongest outlier for a locked idea (section 3c) |
 | `package` | Packaging lock: title + 2 alternates and thumbnails A/B, written BEFORE the script (sections 7–8) |
 | `script` | D1: script + fact-check + pre-voice checklist |
-| `visuals` | D2/D3: voiceover direction + Google Flow scene list (pass 1 from the script; pass 2 re-timed to the user's transcript) |
+| `voice` | D2: ElevenLabs v4 tagged chunks (`01-voiceover.txt`) + plain chunks (`01-script-chunks.txt`) |
+| `route` | Ask the one question: "Visuals with FFmpeg, Remotion and three.js only, or Google Flow plus FFmpeg, Remotion and three.js?" |
+| `flow` | D3a: Google Flow Agent instructions, cast references and one Agent message per chunk (`03-flow-prompts.md`) |
+| `build` | D3b: the finished video, built in code from the owner's Drive folder (section 6b) |
 | `thumbnail` | D4: generate, score or redo the A/B thumbnails locked at `package` |
-| `metadata` | D5: final title (from `package`), description, chapters, tags, pinned comment, end screen, playlist, SRT |
-| `review` | Post-publish check (1h / 48h / day 7 / day 28) from numbers the user gives or vidIQ returns; ends with a LESSONS line |
-| `full` | idea gate → pain points → outlier teardown → packaging lock → script → fact-check → visuals → metadata |
+| `metadata` | D5: one packaging file (`05-metadata.md`): title + score, thumbnails, description, chapters, tags, playlist, pinned comment, end screen, schedule, SRT |
+| `review` | Pre-publish proofread, then the 1h / 48h / day 7 / day 28 checks; ends with a LESSONS line |
+| `full` | idea → pain → outlier → package → script → voice → route → flow → build → metadata → review |
+
+**Owner's pipeline (v2.6).**
+1. Idea, pain points, outlier teardown, packaging lock, script (stop for approval after the idea gate and after the script).
+2. `voice`: give the tagged chunks and the plain chunks, one chunk per act (6–8 chunks), each in its own code block.
+3. The owner records each chunk in ElevenLabs and puts the voiceover and script chunks in the Drive hand-off folder.
+4. `route`: ask the visual-route question above.
+5. Code only → ask for each script chunk and voiceover chunk one at a time and build that chunk's video.
+   Google Flow plus code → `flow`, then wait for the owner to make the images and clips.
+6. `build`: when the owner names the folder, build the full video (section 6b).
+7. `metadata`: one packaging file.
+8. `review`: proofread gate before publishing, then 48h and day-7 checks.
+
+**Drive hand-off folder.** Claude Duet's apps may refuse audio and video uploads, so files come through the connected Google Drive:
+Walter/<YYYY-MM-DD-slug>/voice/chunk-01.wav … · script/chunk-01.txt … · flow/F1-01.png, F1-01.mp4 …
+File names must match the chunk numbers and Flow IDs exactly. Download them into `videos/<slug>/assets/`.
 
 No mode given → ask which one, suggesting `full`.
 
 **Gating.** `full` stops for the user's approval after the idea gate and after the script. If the user adds `step`, stop after every stage and ask exactly: "Can I proceed further to Stage [X]?" If the user adds `auto to <stage>`, run straight through to that stage, still stopping after the idea gate and after the script.
 
-**Channel state.** Before any mode, read `channel-state.md` in the project root. If it is missing, create it from the template below, fill what you can from `tracker.csv`, `backlog.md` and past video folders, and ask the user for the rest; continue on defaults for blanks they skip. Use it for: launch phase (video number), the first subscribe-ask deadline (avg view duration), no-repeat bias and main emotion, real links for the end screen and "Watch these next", the tax / benefit year for every year-specific figure, Flow cast reference names, and the lessons the next script must apply. Update it after `metadata` (new video) and after `review` (new numbers + lessons).
+**Channel state.** Before any mode, read `channel-state.md` in the project root. If it is missing, create it from the template below, fill what you can from `tracker.csv`, `backlog.md` and past video folders, and ask the user for the rest; continue on defaults for blanks they skip. Use it for: launch phase (video number), the first subscribe-ask deadline (avg view duration), no-repeat bias and main emotion, real links for the end screen and "Watch these next", the tax / benefit year for every year-specific figure, Flow cast reference names, and the lessons the next script must apply. Update it after `metadata` (new video) and after `review` (new numbers + lessons). If `channel-state.md` or `tracker.csv` is missing at the start of any mode, create it and ask the owner for videos #1 to #4 (title, bias, main emotion, link) before the script, because the no-repeat check and end-screen links depend on them.
 
 ```
 # Channel state
@@ -51,6 +71,10 @@ Next related video live?: (title + link of the next video on the same feeling, o
 Suggested views D7 (last 3 videos):
 Backlog top 3:
 Flow cast reference names: Walter · June · Gary · Danny
+Narration pace: 140 wpm
+ElevenLabs voice: (name) · Stability · Similarity
+Flow cast references saved: yes / no (date)
+Drive hand-off folder: (link)
 LESSONS FROM LAST VIDEO: (biggest dip + cause · CTR verdict · one fix, or none)
 ```
 
@@ -62,12 +86,14 @@ LESSONS FROM LAST VIDEO: (biggest dip + cause · CTR verdict · one fix, or none
 - `00-pain-points.md` — pain point table, top 3, the gap, placement (section 3b)
 - `00-outlier.md` — outlier teardown (section 3c)
 - `01-script.md` — beat headings, spoken lines, `> ON SCREEN:` notes, word count per beat, loop map at the end
-- `01-voiceover.txt` — spoken text only, split by act, numbers written as spoken, nothing else
+- `01-voiceover.txt` — ElevenLabs v4 chunks by act with sparing audio tags, numbers written as spoken (section 6)
+- `01-script-chunks.txt` — the same chunks with every tag removed
 - `02-sources.md` — every rule and number: claim · page title · agency · URL · retrieval date · data year
-- `03-voice-and-scenes.md` — pause points, pronunciation notes, scene-by-scene Flow prompts
+- `03-flow-prompts.md` — Google Flow Agent instructions, cast references and one Agent message per chunk (route: Flow plus code)
+- `render/final.mp4` — the built video (section 6b)
 - `04-thumbnails.md` — locked title + 2 alternates, version A and B (written at `package`, before the script)
-- `05-metadata.md` — full metadata pack
-- `captions.srt` — estimated at 150 wpm; tell the user to re-sync it after the final voiceover
+- `05-metadata.md` — the one packaging file: title + score, thumbnails, description, chapters, tags, playlist, pinned comment, end screen, schedule
+- `captions.srt` — from the build's timings (estimated at 140 wpm until the voiceover is recorded)
 
 Keep `tracker.csv` and `channel-state.md` in the project root (create the tracker with the header in section 11 if missing) and append a tracker row when a video is packaged.
 
@@ -87,6 +113,14 @@ Keep `tracker.csv` and `channel-state.md` in the project root (create the tracke
 - **Viewer:** American, 55–64, saved $150K–$1.5M, anxious, in the decision window: when to claim, when to quit, which account first, the first withdrawal.
 - **Narration:** second person ("you"). On screen, stickman Walter = you.
 - **Cast:** Walter (you) · June (wife, calm) · Gary (neighbour who looks rich) · Danny (adult son).
+
+**Locked cast looks (every image, every video; never redraw faces once references are saved):**
+- Walter (60, "you"): round head, small grey hair tuft, thin round glasses, beige cardigan over a blue shirt, grey trousers, deadpan half-closed eyes. Deadpan in every video scene.
+- June (wife, calm): round head, short silver bob, small pearl earrings, sage-green cardigan over a cream top, kind steady eyes.
+- Gary (neighbour, looks rich): round head, combed-back dark grey hair, sunglasses pushed up on his head, maroon zip-up jacket over a white T-shirt, wide confident grin.
+- Danny (adult son, about 32): round head, short brown hair, mustard hoodie, easy smile.
+If the owner's saved Flow references differ, their references win: update these lines to match.
+
 - **Signature:** every video names ONE behavioural bias (in the Bias Reveal) and ONE named trap.
 - **Tone:** calm, cinematic, honest, warm. Never preachy, salesy or political.
 - **Payoff line:** "You're doing better than you feel, as long as you don't fall for [bias]."
@@ -195,8 +229,8 @@ Take the strongest outlier from the idea gate (2×+ channel average, ideally und
 | # | Deliverable | Done when |
 |---|---|---|
 | D1 | Script | Passed the pre-voice checklist and the fact-check |
-| D2 | Voiceover | ElevenLabs v4 on the paid commercial tier, locked voice and settings, mastered (user does this; you supply direction) |
-| D3 | Visuals | Google Flow stickman scenes with motion, edited timeline, burned-in captions (user does this; you supply scene prompts) |
+| D2 | Voiceover | Tagged and plain chunks supplied; the owner records in ElevenLabs v4 with the locked voice, mastered |
+| D3 | Visuals + build | Flow images and clips made by the owner from `03-flow-prompts.md`; Claude builds the finished video in code (section 6b) |
 | D4 | Thumbnail | 2 versions (A/B) that passed the thumbnail checklist |
 | D5 | Metadata pack | Title + 2 alternates, description with trust block, chapters, tags, pinned comment, end screen, playlist, SRT, Actionable SEO check passed |
 
@@ -204,9 +238,9 @@ Take the strongest outlier from the idea gate (2×+ channel average, ideally und
 
 Before writing, read `00-brief.md`, `00-pain-points.md`, `00-outlier.md`, `04-thumbnails.md` (the locked title and Thumbnail A's hook type) and `channel-state.md`. State in one line at the top of `01-script.md` how this script applies LESSONS FROM LAST VIDEO. Follow the section 3b PLACEMENT: the hook, the temptation and the comment question each carry their assigned pain point (reworded).
 
-**Length at 150 words per minute:** 16–22 min (2,400–3,300 words); decision-and-rule stories (Social Security, withdrawals, taxes) 14–18 min (2,100–2,700 words). Scale the beats below proportionally for longer scripts.
+**Length at 140 words per minute:** 16–22 min (2,250–3,050 words); decision-and-rule stories (Social Security, withdrawals, taxes) 14–18 min (1,950–2,500 words). Scale the beats below proportionally for longer scripts.
 
-**Launch phase (videos 1–10):** every video runs 12–14 min (1,800–2,100 words). Scale the beats down proportionally, keeping the early mini-payoff by 3:00 and the Bias Reveal in the last third. From video 11, move to the full lengths above only if average view duration in minutes rose across the last 5 videos while avg % viewed stayed at 35% or more.
+**Launch phase (videos 1–10):** every video runs 12–14 min (1,700–1,950 words). The word counts in the skeleton tables below are at 150 wpm: multiply them by 0.93. Scale the beats down proportionally, keeping the early mini-payoff by 3:00 and the Bias Reveal in the last third. From video 11, move to the full lengths above only if average view duration in minutes rose across the last 5 videos while avg % viewed stayed at 35% or more.
 
 **Launch skeleton (13 min, ~1,950 words) — use for videos 1–10**
 
@@ -322,7 +356,7 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - **Payoff rule:** micro re-hooks pay off within 60–90 seconds; act loops within their act. No fake teases; a loop that can't be paid off gets cut.
 - **Story, not hype:** loops come from the plot, the numbers or the characters ("June hadn't opened the second letter yet."). Banned: "you won't believe", "wait until you see", "but wait", and any tease the video doesn't deliver.
 - A question bridge counts as a loop only when the next section answers it.
-- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / sensory / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 150 wpm). Then list any stretch over 45 seconds with no new re-hook, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
+- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / sensory / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 140 wpm, then re-timed to the recorded audio). Then list any stretch over 45 seconds with no new re-hook, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
 
 **Fact-check (mandatory, before voiceover)** — write results to `02-sources.md`
 - [ ] Every rule verified on IRS.gov, SSA.gov, Medicare.gov, CMS.gov, Fed SCF or BLS (fetch the page; do not rely on memory)
@@ -360,18 +394,25 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 
 If any item fails, fix the script before reporting it done.
 
-## 6. Voiceover and visuals SOP (mode `visuals`)
+## 6. Voiceover and visuals SOP (modes `voice`, `route`, `flow`)
 
 **Voiceover direction (ElevenLabs v4, paid commercial tier)**
-- ONE locked voice: calm, warm, mature US male; saved preset, never changed between videos.
-- Generate by act; re-generate any line with the wrong emphasis.
-- Pauses: 0.5s before question bridges, 1s before the Bias Reveal, 1s after the empathy break. List every pause point by line in `03-voice-and-scenes.md`.
-- Pronunciation watch list: every number, acronym and age (401(k), IRA, RMD, IRMAA, 59½).
-- Mastering: export WAV, normalise to roughly −14 LUFS, light de-ess.
+- ONE locked voice: calm, warm, mature US male; saved preset, never changed between videos. Record the voice name in `channel-state.md`.
+- Model Eleven v4 (not Turbo). Stability a little above the middle; Similarity about 0.75. v4 has no speed or style slider and no SSML: pace comes from punctuation and audio tags.
+- Pace target: 140 wpm.
+- `01-voiceover.txt`: chunks by act, each under 10,000 characters, with sparing audio tags: [Quiet, measured narration] at the start, [pause] before question bridges, [long pause] before the Bias Reveal and after the empathy break, [softly] at the empathy break, one tone tag per block. Numbers written as spoken. No ON SCREEN notes or reward markers.
+- `01-script-chunks.txt`: the same chunks with every tag removed, for subtitles and the build.
+- Pronunciation watch list: every number, acronym, age and surname.
+- Mastering: export WAV, about −14 LUFS, light de-ess.
 
-**Scene list (Google Flow)** — one scene every 5–8 seconds of narration (≈ 13–20 words per scene). Exception, the first 10 seconds: three cuts at 0:00 / 0:03 / 0:07; scene 1 is the thumbnail's scene; the hook's number gets a big on-screen card and one sound cue. For each scene give: timestamp · narration line · scene prompt · motion note · on-screen text/number.
-
-**Two passes.** Pass 1 runs right after the script, with timestamps computed at 150 wpm. Pass 2 runs after the user records the voiceover and pastes a timestamped transcript: re-time the scenes only, and rewrite a prompt only where its line changed. In chat, deliver scenes in batches of 20.
+**Google Flow Agent prompts (mode `flow`, file `03-flow-prompts.md`)**
+- Part 1, Agent Instructions (project-wide): style, the locked cast looks from section 1, places, and the rules below. The owner pastes it once per Flow project and attaches the four saved cast references.
+- Part 2, cast reference sheets: only when references aren't saved yet; front and three-quarter views, no text.
+- Part 3, one Agent message per voiceover chunk: a fixed header, then one line per image: ID (F<chunk>-<nn>) · what the image shows. Mark 5–8 key beats VIDEO with a 6-second motion line (hook scene, temptation, June's line, Gary's twist, the close).
+- About one image per 10–12 seconds of narration; the code build adds number cards, source cards and motion between them, so the cut rate stays at one cut every 5–8 seconds.
+- Scene 1 is Thumbnail A's scene.
+- No text, numbers or letters in any Flow image: screens, papers and signs stay blank or blurred. Every number and word is added in code (Flow misspells them).
+- Part 4, the list of code-made cards per chunk, for the build.
 
 Every scene prompt starts with the locked Walter prompt:
 
@@ -380,14 +421,32 @@ Simple 2D stickman-style cartoon, round head, small grey hair tuft, thin round g
 beige cardigan over a blue shirt, deadpan half-closed eyes, thick clean outlines, flat colours
 ```
 
-- Reuse saved cast references for Walter, June, Gary and Danny, naming them in every prompt with the Flow cast reference names in `channel-state.md`; tell the user to never regenerate faces.
-- Motion on every still.
-- Show every spoken number on screen: phone balance, tax form, SSA letter, price tag.
-- When a rule is cited, show a clean recreation of the official source title and URL.
-- Fixed cards: "THE BIAS", "THE TRAP" and the decision tree.
-- Large, high-contrast burned-in captions. Ambient music without lyrics; silence under the Bias Reveal.
+- Name the four cast references in every Agent message with the Flow cast reference names in `channel-state.md`; tell the user to never regenerate faces.
+- Numbers, source titles, fixed cards, captions and music are added in the build (section 6b), not in Flow.
 
 **Stay distinct — never use:** a blue cap, polo shirt, white moustache or sitcom-style art (The Wise Future's mascot) · a bald grandpa in a navy blazer pointing (Uncle John's mascot) · black-and-white engraved / scratchboard illustration or a scuba diver (Depth Theory's art: borrow its layout, never its look) · realistic AI faces or real people's likenesses.
+
+## 6b. Build (mode `build`)
+
+**Inputs:** the Drive hand-off folder (voice/, script/, flow/), `01-script.md`, `03-flow-prompts.md`, `02-sources.md`.
+
+**Order:**
+1. Check every expected file is there; list anything missing and stop.
+2. Measure each voiceover chunk with ffprobe. Time each scene inside its chunk by its share of the chunk's words, or by word timestamps if the owner supplies a timestamped transcript.
+3. Build chunk 1 first and send a 30-second preview for approval of the look (captions, cards, motion). Build the rest only after the owner's yes.
+4. Render each chunk, then join them with FFmpeg.
+
+**Visual rules:**
+- Every still moves: slow zoom (3–6%) or pan; Flow clips play at their own length.
+- Number cards: large, white with one red accent, on screen while the number is spoken. Source cards show the page title, agency and URL.
+- Fixed cards: "THE TRAP", "THE BIAS" and the decision tree, same design every video.
+- three.js only for depth shots that need it (the ranking staircase, a chart falling off a cliff).
+- Captions burned in: large (about 64 px at 1080p), white with a dark outline, at most 2 lines, inside the bottom safe area; plus a separate `captions.srt` from the same timings.
+- Audio: voice at about −14 LUFS; ambient music with no lyrics about 12–14 dB under the voice; one sound cue on the hook's number; silence under the Bias Reveal.
+
+**Output:** 1920×1080, 30 fps, H.264 MP4 with AAC 48 kHz, in `videos/<slug>/render/final.mp4`, uploaded to the Drive folder.
+
+**Proofread gate (blocking):** before the final render, list every on-screen number and word next to its line in `01-script.md` and fix any mismatch (video #1 went live as "$1 1 Million").
 
 ## 7. Thumbnail SOP (modes `package` and `thumbnail`)
 
@@ -496,7 +555,7 @@ change over time. Consult a qualified professional before acting.
 #RetirementAnxiety #Retirement #RetirementPlanning #[TopicTag] #TheRetirementBias
 ```
 
-Chapter timestamps: compute from the measured word count of each beat at 150 wpm; note they must be re-checked against the final edit.
+Chapter timestamps: take them from the build's measured chunk timings (140 wpm estimate only before the voiceover is recorded).
 
 **Tags:** [exact title], retirement anxiety, [primary kw], [secondary kw], [ride target's 2–3 key phrases], [trap name], [bias name], retirement story, retirement tips, retirement advice, personal finance over 50
 
@@ -598,3 +657,5 @@ Date,Ride target,Title,Bias,Trap,Primary keyword,Volume,Competition,Data year,Le
 ## 13. Finishing a run
 
 End with: the folder path, the self-audit line, a ✅/❌ summary of the checklists that apply to the mode, what changed in `channel-state.md`, any facts you could not verify, and the single next step for the human (e.g. "Record Act 1 in ElevenLabs").
+
+After `metadata`, the next step is always `review`: the proofread gate before publishing, then the 48h CTR check and the day-7 suggested check.

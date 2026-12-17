@@ -1,12 +1,14 @@
 ---
 name: walter-video
-description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.6 — idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, voiceover chunks, visual route, Google Flow Agent prompts, code build (FFmpeg, Remotion, three.js), A/B thumbnails, packaging file, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
+description: Produce videos for The Retirement Bias with Walter YouTube channel using its SOP v2.7 — an expert role per step, recent breakout outliers, idea gate, pain points and audience listening, outlier teardown, packaging lock, script, fact-check, voiceover chunks, visual route, Google Flow Agent prompts, directed code build (FFmpeg, Remotion, three.js) with a camera plan, A/B thumbnails, packaging file, review. Use when asked to plan, script, title, thumbnail, describe or review a Walter / Retirement Bias video.
 argument-hint: "[idea|pain|outlier|package|script|voice|route|flow|build|thumbnail|metadata|review|full] <topic or working title>"
 ---
 
-# The Retirement Bias — Video Production (SOP v2.6)
+# The Retirement Bias — Video Production (SOP v2.7)
 
-Keep this version number in step with the channel's master prompt (v2.6); update both together.
+Keep this version number in step with the channel's master prompt (v2.7); update both together.
+
+v2.7 (2026-12-17) joins two separate v2.6 versions. It keeps the owner's pipeline below and adds: an expert role with a pass bar for every step (section 0b), a recent-breakout rule for outliers (section 3a), lessons from the Dec 2026 competitor teardown (habit-first ideas, owned phrase, everyday-scene opening, Thought thumbnail as version B), and a directed build with a camera plan (section 6b).
 
 v2.6 (2026-12-17) adds the owner's production pipeline: plain script chunks, a visual-route choice, Google Flow Agent prompts with all four characters locked, a code build (FFmpeg, Remotion, three.js) done by Claude, one packaging file, and a Google Drive hand-off. Narration pace is now 140 wpm.
 
@@ -30,13 +32,13 @@ Read `$ARGUMENTS`. The first word is the mode; the rest is the topic or working 
 | `voice` | D2: ElevenLabs v4 tagged chunks (`01-voiceover.txt`) + plain chunks (`01-script-chunks.txt`) |
 | `route` | Ask the one question: "Visuals with FFmpeg, Remotion and three.js only, or Google Flow plus FFmpeg, Remotion and three.js?" |
 | `flow` | D3a: Google Flow Agent instructions, cast references and one Agent message per chunk (`03-flow-prompts.md`) |
-| `build` | D3b: the finished video, built in code from the owner's Drive folder (section 6b) |
+| `build` (or `edit`) | D3b: the finished video, directed and built in code from the owner's Drive folder: shot list, camera plan, sound, quality check (section 6b) |
 | `thumbnail` | D4: generate, score or redo the A/B thumbnails locked at `package` |
 | `metadata` | D5: one packaging file (`05-metadata.md`): title + score, thumbnails, description, chapters, tags, playlist, pinned comment, end screen, schedule, SRT |
 | `review` | Pre-publish proofread, then the 1h / 48h / day 7 / day 28 checks; ends with a LESSONS line |
 | `full` | idea → pain → outlier → package → script → voice → route → flow → build → metadata → review |
 
-**Owner's pipeline (v2.6).**
+**Owner's pipeline.**
 1. Idea, pain points, outlier teardown, packaging lock, script (stop for approval after the idea gate and after the script).
 2. `voice`: give the tagged chunks and the plain chunks, one chunk per act (6–8 chunks), each in its own code block.
 3. The owner records each chunk in ElevenLabs and puts the voiceover and script chunks in the Drive hand-off folder.
@@ -54,6 +56,10 @@ File names must match the chunk numbers and Flow IDs exactly. Download them into
 No mode given → ask which one, suggesting `full`.
 
 **Gating.** `full` stops for the user's approval after the idea gate and after the script. If the user adds `step`, stop after every stage and ask exactly: "Can I proceed further to Stage [X]?" If the user adds `auto to <stage>`, run straight through to that stage, still stopping after the idea gate and after the script.
+
+**Role first.** Before each step, take that step's expert role from section 0b and meet its pass bar before showing the work.
+
+**Credits.** Before paid vidIQ calls, quote one total for the whole step and wait for the user's yes. Batch IDs into one call, and use free tools (vidiq_get_images, vidiq_balance) where they answer the question.
 
 **Channel state.** Before any mode, read `channel-state.md` in the project root. If it is missing, create it from the template below, fill what you can from `tracker.csv`, `backlog.md` and past video folders, and ask the user for the rest; continue on defaults for blanks they skip. Use it for: launch phase (video number), the first subscribe-ask deadline (avg view duration), no-repeat bias and main emotion, real links for the end screen and "Watch these next", the tax / benefit year for every year-specific figure, Flow cast reference names, and the lessons the next script must apply. Update it after `metadata` (new video) and after `review` (new numbers + lessons). If `channel-state.md` or `tracker.csv` is missing at the start of any mode, create it and ask the owner for videos #1 to #4 (title, bias, main emotion, link) before the script, because the no-repeat check and end-screen links depend on them.
 
@@ -90,6 +96,7 @@ LESSONS FROM LAST VIDEO: (biggest dip + cause · CTR verdict · one fix, or none
 - `01-script-chunks.txt` — the same chunks with every tag removed
 - `02-sources.md` — every rule and number: claim · page title · agency · URL · retrieval date · data year
 - `03-flow-prompts.md` — Google Flow Agent instructions, cast references and one Agent message per chunk (route: Flow plus code)
+- `03-shotlist.csv` — the director's shot list (section 6b)
 - `render/final.mp4` — the built video (section 6b)
 - `04-thumbnails.md` — locked title + 2 alternates, version A and B (written at `package`, before the script)
 - `05-metadata.md` — the one packaging file: title + score, thumbnails, description, chapters, tags, playlist, pinned comment, end screen, schedule
@@ -106,6 +113,33 @@ Keep `tracker.csv` and `channel-state.md` in the project root (create the tracke
 
 ---
 
+## 0b. Expert roles (one per step)
+
+Work each step as the specialist below, at the level of the best 1% in that craft. The title alone changes nothing: the pass bar is what makes it true. Roles guide how you work. They are never claimed in a script, description or channel page.
+
+| Step | Role | How this person works | Pass bar |
+|---|---|---|---|
+| `idea` | Trend and audience strategist | Hunts topics that are rising now and kills weak ones early | Ride target passes section 3a; title and thumbnail are clear before research starts |
+| `pain` | Audience psychologist | Listens for the private feeling under the comment | Every top pain point appears in 2+ sources and in the viewer's own kind of words |
+| `outlier` | Breakout analyst | Separates what caused the hit from what merely came with it | Compares the hit with 2 weaker videos on the same topic or channel; names one cause and how sure it is |
+| `package` | Packaging director (headline writer + art director) | Writes many, keeps one | 10 titles and 5 thumbnail ideas considered, best 3 and 2 shown; each raises one question in 1 second |
+| `script` | Documentary story editor | Cuts any line that doesn't move the story or the feeling | A reward about every 30 seconds; no paragraph can be removed without loss; reads naturally aloud |
+| fact-check | Retirement-rules fact-checker, separate from the writer | Assumes every number is wrong until an official page proves it | 100% of rules and numbers sourced. Has a veto over every other role |
+| `voice` | Voice director | Directs intention, not only pauses | Every chunk has one intention and sparing tags that serve it |
+| `route`, `flow` | Storyboard artist and cinematographer | Chooses the angle for its meaning | Every key moment has a coverage set (section 6b) |
+| `build` | Film director, editor and sound designer | Motivates every cut, angle and sound | Passes the section 6b quality check on the rendered file |
+| `thumbnail` | Thumbnail art director | Designs for a 160px phone tile and a TV | Both versions pass the section 7 checklist after being looked at, not only prompted |
+| `metadata` | YouTube search and suggested specialist | Serves the viewer first, then the algorithm | Actionable SEO check passed; first 2 lines make sense on their own |
+| `review` | Growth analyst | Reads the numbers before the story | One cause, its evidence, one change for the next video |
+
+**How to use a role**
+1. Creative steps: make 3 genuinely different options, choose one, and say why in one line.
+2. Attack your own draft as a tough rival in the same role would. Fix the weakest part once.
+3. Print one line: `Role: [name] · Bar: passed / failed · Weakest point: [x]`. If the bar fails, say so; never call work finished because the role sounds senior.
+4. Hand over to the next role in 2 lines: what is locked, what is still a risk.
+
+Order of authority when roles disagree: trust and policy (section 12) → fact-checker → the owner's decision → packaging → story → visuals.
+
 ## 1. Identity (locked — never change)
 
 - **Positioning:** Other channels explain the retirement rule. Walter shows why smart people break it, and how not to.
@@ -120,6 +154,8 @@ Keep `tracker.csv` and `channel-state.md` in the project root (create the tracke
 - Gary (neighbour, looks rich): round head, combed-back dark grey hair, sunglasses pushed up on his head, maroon zip-up jacket over a white T-shirt, wide confident grin.
 - Danny (adult son, about 32): round head, short brown hair, mustard hoodie, easy smile.
 If the owner's saved Flow references differ, their references win: update these lines to match.
+
+**Names to avoid:** never name a new character Frank, Diane, Hank, Earl, Ruth or Carl, and never shorten Walter to "Walt": rival channels already use these. Walter's half-closed, deadpan eyes are his clearest difference in a niche full of grey-haired cartoon men with glasses; keep them in every scene.
 
 - **Signature:** every video names ONE behavioural bias (in the Bias Reveal) and ONE named trap.
 - **Tone:** calm, cinematic, honest, warm. Never preachy, salesy or political.
@@ -137,6 +173,7 @@ Every video is about why smart savers feel, freeze or decide badly about their o
 | Format | Example frame | Best for |
 |---|---|---|
 | The Bias (default) | Why You [irrational behaviour] | Video #1's frame; any feeling |
+| The Habit | Why You Still [everyday habit] (With $[X] in the Bank) · Why You [stop doing X] (It's Not About Money) | A visible habit that hides a money feeling |
 | Every Level | Your Retirement at Every Level of [X] — $A to $B | Savings or income ladders |
 | Except You | Why Every Retiree in America Seems [Rich/Happy]… Except You | Comparison and envy |
 | You'd Never Want | Why You'd Never Want To [move that looks safe] | Hidden-danger moves |
@@ -145,8 +182,9 @@ Every video is about why smart savers feel, freeze or decide badly about their o
 | Sequel | Why [Trap] Gets Worse The Longer You [Wait] | Double-ups (section 8) |
 
 **Suggested-first rules** (until about 1,000 subscribers)
-- **Ride target:** every video names ONE proven video to sit next to in suggested: same feeling and audience, last 12 months, 100K+ views or 3×+ its channel. Record its title, channel, video ID, views and breakout in `00-brief.md`. The title echoes its idea in Walter's own words (never its exact title, script or art); tags and description line 1 carry 2–3 of its key phrases.
+- **Ride target:** every video names ONE proven video to sit next to in suggested: same feeling and audience, a recent breakout that passes section 3a, 100K+ views or 3×+ its channel. Record its title, channel, video ID, views and breakout in `00-brief.md`. The title echoes its idea in Walter's own words (never its exact title, script or art); tags and description line 1 carry 2–3 of its key phrases.
 - **Feeling over calculation:** pick what the viewer feels (can't spend it, feel poor, feel behind, afraid to stop working) over tax math or formulas. The math lives inside the story.
+- **Habit first:** start from something a retiree can be seen doing (driving the old car, checking the balance every morning, putting the steak back), then reveal the money psychology under it. Reason: in the Dec 2026 teardown, habit videos drew the niche's biggest numbers (Clara Vance 1.0M "Staying at Home", Retirement In Confidence 542K "Stop Wanting to Go Out") while the same channels' plain money topics often stayed near 2K. The Psych File moved into over-55 money psychology without this and got under 100 views on each of its 5 videos.
 - **Search is a bonus:** use keywords with real volume for tags and description, but never pick an idea for search volume alone. Many feeling long-tails show under 750 searches/month and still drive suggested views.
 - **Freeze packaging:** title and thumbnail stay locked for 7 days after publishing. At most one change, after 48h, and only when Studio impressions show CTR clearly below the channel average. Reason: video #2 changed 3 titles and 3 thumbnails in 72h and never got a stable test.
 - **Day-7 suggested check:** read the traffic-source report. 0 suggested views means the video isn't attached to anything: log "not attached" and re-check the ride target before the next idea.
@@ -164,8 +202,8 @@ Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL
 2. ★ **Packaging test:** before any research, write a title in one of the lane's title formats (section 2) and a thumbnail concept (hook type H1–H5, section 7) that shows the question in 1 second. Can't picture it → FAIL.
 3. ★ **Keyword:** vidiq_keyword_research on each phrasing. Real volume AND competition ≤ 40 (ideal ≤ 35).
 4. **Search intent:** vidiq_youtube_search on the keyword. Story or explainer videos rank → fit. Results are all calculators, news clips or form walk-throughs → change the keyword or drop.
-5. ★ **View proof:** vidiq_outliers, last 12 months: 2+ videos at ≥ 3× their channel baseline. For each outlier note title frame, thumbnail hook type, length and channel size (a small channel with a big outlier is the strongest evidence). Pick the strongest as the **ride target** (section 2). To find more, run vidiq_outliers with seedVideoId set to a past ride target (e.g. Erin Talks Money `9iJJeVv4AW4`, video #1's).
-6. **Saturation + competitors:** videos on the same angle in the last 30 days (vidiq_youtube_search) and new uploads from the competitor list (vidiq_list_competitors / vidiq_channel_videos). 5+ on the same angle in 30 days → change the bias angle or skip. A competitor covered it this month → delay. A competitor's fresh outlier → backlog lead.
+5. ★ **View proof:** follow section 3a (recent breakouts first): 2+ videos at ≥ 3× their channel baseline, published in the last 90 days, at least one of them from the last 30 days and still gaining views. For each outlier note title frame, thumbnail hook type, length and channel size (a small channel with a big outlier is the strongest evidence). Pick the strongest as the **ride target** (section 2). To find more, run vidiq_outliers with seedVideoId set to a past ride target (e.g. Erin Talks Money `9iJJeVv4AW4`, video #1's).
+6. **Saturation + competitors:** videos on the same angle in the last 30 days (vidiq_youtube_search) and new uploads from the competitor list (vidiq_list_competitors / vidiq_channel_videos). Judge the angle, not the topic: several channels breaking out on one topic means a trend to ride; 5+ videos with the same angle AND the same title frame in 30 days → change the bias angle or skip. A competitor's fresh breakout → ride it with a different bias, title and scene, aiming to publish within 10 days. A competitor covered it this month and it flopped → find out why before going further.
 7. **Gap check:** vidiq_video_transcript on the top 2 outliers. They explained the rule but not why people break it → that's Walter's angle. If the bias angle is already done, pick a different bias for the same trap.
 8. **Audience listening:** in this order of weight: (a) comments on the outlier videos (vidiq_comment_insights / vidiq_video_comments), the closest match to our viewers; (b) our own channel's comments and Studio search terms; (c) web search of Reddit: r/retirement, r/SocialSecurity (r/personalfinance and FIRE subs skew younger; weight them less). Collect 5 exact phrases, the numbers people mention, unanswered questions (→ loops) and the emotion behind them. Language only: never take a fact or figure from here, and never copy one person's story. This is a quick pass for scoring; the full pain point map runs in section 3b once the idea is locked.
 9. **Emotion pick:** one main + at most one supporting emotion from the Emotion map (section 5), grounded in step 8 phrases.
@@ -173,6 +211,52 @@ Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL
 11. ★ **Rule check** (any idea that cites a rule or an official stat): the rule or stat exists on an official page you can link (fetch it).
 12. **Timing:** note the best publish window (calendar below). Prefer evergreen topics; mark ideas that depend on year-specific figures for the January refresh.
 13. **Score + tag:** score the idea (below), tag it, add it to `backlog.md`.
+
+### 3a. Recent breakouts first
+
+Always look for what is breaking out NOW. Old hits prove a topic once worked; only fresh ones show what viewers are being recommended today.
+
+| Tier | Published | Use |
+|---|---|---|
+| FRESH | last 30 days (best: last 14) | First choice for the ride target |
+| RISING | 31–90 days, still gaining views | Good ride target |
+| PROVEN | 91–365 days | Backup proof that demand lasts. Never the only proof |
+
+**Search order**
+1. `publishedWithin: thisMonth`, sorted by breakout score, then by views per hour; repeat with `thisWeek` if credits allow.
+2. `threeMonths` if fewer than 2 good results.
+3. The watchlist below, with the same windows.
+4. `oneYear` only to confirm that demand lasts.
+Use 2–3 phrasings: the habit, the feeling, and the viewer's own words. Widen the topic before widening the dates.
+
+**A breakout counts only if all are true** (check the numbers, not the label)
+- ≥ 3× its channel's usual views AND 10K+ views.
+- **Still moving:** check daily views with vidiq_video_stats. A video whose views stopped is dead for suggested traffic, however big its total. Example: a 98K-view Social Security video fell from thousands of views a day to about 30–50 within days.
+- Right viewer: US, 50+, same feeling. Prefer channels under 50K subscribers; a big channel's hit may be only its audience.
+- Not the channel's single lucky topic outside our lane.
+- Views look natural. A very low like rate plus a sudden full stop can mean paid promotion: mark it "possible paid push" and don't use it alone.
+
+**Trend or one-off?** 2+ unrelated channels breaking out on the same feeling within 90 days = trend. One channel = one-off: usable, but say so.
+
+**Record for every outlier:** title · channel + subs · video ID · publish date and age in days · views · breakout · views per hour or per day now · tier · thumbnail text · verdict.
+
+**Nothing fresh?** Say so plainly. Offer the best RISING option, or an evergreen idea labelled "EVERGREEN, not trending", and let the owner choose; with the owner's yes, the view-proof gate passes on PROVEN evidence. Never present an old hit as a current trend. Re-check the ride target on the day the script is approved; if it has stopped moving, look for a fresher one with the same feeling.
+
+Trending never overrides the lane: no politics, bills or news hooks (section 2), and never copy a title, script or art.
+
+**Watchlist** (snapshot 17 Dec 2026; refresh monthly, add new breakouts, drop channels that stop)
+
+| Channel | ID | What to watch |
+|---|---|---|
+| Clara Vance Psychology | UC-Oj3LZFgZ6a7bL4umXKcQQ | Retiree habits and psychology |
+| Retirement In Confidence | UCG5b5YCQ-iPfQTezx3YRIBQ | "Why retirees stop…", named ideas |
+| PsychLedger | UCK4ize0vtWZ_vIRD4Invu8w | Closest to our lane: comedy scenes, men 60+ |
+| Matty Invests | UCkqzov98m_7niJOXwbRQgBA | Light lists, lifestyle |
+| Old Man Miller Finance | UCaCiLg3-8E-m-CslCnHl0PA | Savings-rank data |
+| Money Lens | UCeA-jrIel7VF6vym1Z220ew | Same start, two endings, real market data |
+| Econ in a Nutshell | UC_DdIoJzHZXlEKTVy41_KQw | "Never spend your savings" angle |
+| Lena Armuth, CFP | UCFCjA_dBqYExGcTQGMjCK_Q | Adviser hits on our topics |
+| The Psych File | UCNuLBaaqQOswERB3PcI2z3A | Same lane: compare its topics and packaging with ours |
 
 **Seasonal calendar** — publish 2–3 weeks before the peak. These are evergreen topics timed to when people already think about them, not news hooks.
 - Jan–Apr (tax season) → Tax Torpedo, withdrawal order, Roth conversion
@@ -183,10 +267,10 @@ Research runs in 13 steps, cheapest kills first. Report each step as PASS / FAIL
 
 **Idea score (out of 10)**
 - Keyword strength (volume vs competition): 0–2
-- Outlier strength (how many, how big, how small the channels): 0–2
+- Outlier strength (2 = two or more FRESH/RISING breakouts from different channels, still moving; 1 = one; 0 = only PROVEN): 0–2
 - Thumbnail clarity (1-second test): 0–2
 - Emotional pull (strength of audience language from step 8): 0–2
-- Timing (in its seasonal window, or a competitor gap): 0–2
+- Timing (trending now, in its seasonal window, or a competitor gap): 0–2
 
 **Bias bank:** Loss Aversion · Anchoring · Social Comparison · Present Bias · Status Quo · Mental Accounting · Sunk Cost · Overconfidence · Recency · Herd · Endowment · Optimism · Regret Aversion · Tax Aversion
 
@@ -216,7 +300,7 @@ Write `00-pain-points.md`:
 
 ## 3c. Outlier teardown (mode `outlier`, step 3 of `full`)
 
-Take the strongest outlier from the idea gate (2×+ channel average, ideally under 180 days old) and write `00-outlier.md`:
+Take the strongest outlier from the idea gate (the ride target chosen under section 3a, so FRESH or RISING unless the owner accepted an evergreen) and write `00-outlier.md`:
 1. Card: title · channel · subs · views · channel average · multiple · days ago · length
 2. Script: first 30 seconds of transcript (vidiq_video_transcript), its 6–8 beats, the timestamp where the rule arrives, CTA style
 3. Comments: top 10 grouped into Praise / Fear / Missed Question
@@ -247,10 +331,10 @@ Before writing, read `00-brief.md`, `00-pain-points.md`, `00-outlier.md`, `04-th
 | Time | Beat | Words | What happens |
 |---|---|---|---|
 | 0:00–0:10 | 10-second hook | ~25 | Thumbnail match → number → gap (see below). Opens the big loop. |
-| 0:10–0:30 | Settle in | ~50 | Time + place + age. Title's topic named by 0:15, its key number on screen by 0:30. First micro re-hook by 0:25. No disclaimer. |
+| 0:10–0:30 | Settle in | ~50 | Time + place + age. Title's topic already clear from the hook (by 0:10), its key number on screen by 0:30. First micro re-hook by 0:25. No disclaimer. |
 | 0:30–1:00 | The myth | ~75 | "And that's mostly true. Except…" Forced re-hook at ~0:55. |
 | 1:00–3:00 | The rule + the trap | ~300 | The decision the title promised, in plain English, with numbers. Name the trap. Mini-payoff by 2:30, then soft subscribe ask 1. No survey/average detours before this. |
-| 3:00–5:30 | Escalation + empathy break | ~415 | Story beats or ladder levels, micro re-hook every 30–45s, refrain at most twice. Empathy break after the densest numbers. |
+| 3:00–5:30 | Escalation + empathy break | ~415 | Story beats or ladder levels, micro re-hook about every 30s, refrain at most twice. Empathy break after the densest numbers. |
 | 5:30–7:30 | The temptation | ~300 | Walter almost makes the mistake. |
 | 7:30–9:00 | What would you do? | ~225 | Four instincts, each rejected in 2–3 lines. |
 | 9:00–10:15 | The Bias Reveal | ~190 | "THE BIAS" card + one sourced study; pays off the big loop. Forced re-hook at ~70% (future flash or Gary twist). |
@@ -279,7 +363,7 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 
 | Time | Beat | Words | What happens |
 |---|---|---|---|
-| 0:00–0:40 | Cold open | ~100 | 10-second hook first (above), then time + place + age; title's topic named by 0:15. Decision-and-rule stories open on a paradox number ("You took out $20,000. The IRS taxed you like it was $37,000."). End on a loop: "What you don't know yet is…" |
+| 0:00–0:40 | Cold open | ~100 | 10-second hook first (above), then time + place + age; title's topic clear by 0:10. Decision-and-rule stories open on a paradox number ("You took out $20,000. The IRS taxed you like it was $37,000."). End on a loop: "What you don't know yet is…" |
 | 0:40–1:30 | The myth | ~125 | What everyone believes. "And that's mostly true. Except…" |
 | 1:30–5:30 | Escalation | ~600 | Story beats, ladder levels, threat facts or the rule in plain English. Name the trap. Each section ends on a question bridge. Ladders close every level with a refrain. Retention promise at ~3:00 |
 | after densest part | Empathy break | ~40 | "That's a lot of numbers. Take a breath. You don't need to memorise this. You just need to know the trap exists." |
@@ -309,6 +393,17 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 - **Circular close:** the opening rule or line returns in the final 30 seconds with a new meaning.
 - **AI-cliché limits:** "Picture this" and "It's not X, it's Y" at most once each per video, never as the opening line. Never claim channel history you don't have ("if you've watched this channel for a while"). Reason: Depth Theory's comments mocked both.
 - **Visuals match words:** every on-screen scale, number and mood matches the line under it; no joke visual inside a tense build-up (Depth Theory's cartoon whale broke its build-up).
+
+**Story rules from the Dec 2026 competitor teardown** (structures only; never copy their lines, phrases or characters)
+- **Open inside a small everyday scene.** The 10-second hook keeps its conflict and its number, but places them in one ordinary object or action from the thumbnail scene (a price tag, car keys, a balance on a phone). Time, place and age still wait until after 0:10.
+- **One owned phrase.** Invent a plain, visual name for the feeling or habit in this video, introduce it by 3:00, and use it 4–6 times. It sits beside the named trap and the bias; it doesn't replace them. Never reuse a rival's phrase ("saver switch", "launch cost", "Old Code").
+- **"You're not broken."** Reject the easy insult early ("It isn't greed. It isn't being cheap."), then give the real reason. The relief is why people comment and share.
+- **Same start, two endings.** When the story has money in it, give two people the same savings and change one behaviour. Show the two balances again at each stage, like a scoreboard.
+- **Tease the last reason.** Within the first minute, promise that the final reason changes how the viewer sees the others, and deliver it.
+- **Real viewer words.** Reworded comment phrases (section 3b) work as proof that others feel this. Never quote a person's comment word for word or invent one.
+- **Circular scene.** The opening object returns at the end with a new meaning.
+- **Comments choose the sequel.** The strongest objection or question under a video goes to the top of the backlog.
+- Never invent credentials or years of experience for Walter or the channel.
 
 **Emotion map — name the feeling the viewer already has, then release it**
 - One main emotion per video + at most one supporting, picked at the idea gate from real audience language.
@@ -342,21 +437,21 @@ The hook continues the title; it never repeats it word for word. No hype phrases
 
 **Loop rhythm (re-hook engine: calm, but never closed)**
 
-Three layers run at once: the big loop (whole video), one act loop per beat (2–3 min), and micro re-hooks every 30–45 seconds. At no sentence are all loops closed.
+Three layers run at once: the big loop (whole video), one act loop per beat (2–3 min), and micro re-hooks about every 30 seconds. At no sentence are all loops closed.
 - **Big loop:** opened by 0:10 in the hook's gap, paid off at the Bias Reveal. Never paid off early.
 - **Sensory loop:** a physical or visible detail planted in the first 15 seconds (a knock at the door, the colour of a letter, a sound from the phone) and explained at about 35% of runtime. It gives early leavers one closed mystery before the Bias Reveal; it never replaces the big loop. Reason: Depth Theory's 10.6M video paid off its opening "knocking in your chest" at 3:39 of 10:00.
 - **Early mini-payoff:** by 3:00, give one concrete, usable takeaway (a number to check, a rule of thumb, a question to ask yourself) without paying off the big loop. Most viewers leave before the Bias Reveal; they must leave with something useful.
 - **Act loops:** each beat opens one loop at its start and pays it off at its end; the payoff line opens the next act loop in the same sentence.
-- **Micro re-hooks:** open one every 30–45 seconds (about 75–110 words) from the cold open to the close, paid off within 60–90 seconds. Always keep 2+ loops open.
+- **Micro re-hooks:** open one about every 30 seconds (about 70 words at 140 wpm) from the cold open to the close, paid off within 60–90 seconds. Always keep 2+ loops open.
 - **Forced re-hook points:** 0:10 (the hook's gap), ~0:25 (hard number + first micro-loop), ~0:55 (stakes raise or self-test; video #1 lost half its viewers by 0:56), 3:00 (mini-payoff + subscribe ask + next act loop together), every act boundary, and ~70% of runtime (future flash or Gary twist; video #1 collapsed from ~70% on).
 - **Re-hook menu (rotate; never the same type twice in a row):** number tease · stakes raise ("And that's the cheaper mistake.") · character beat (June's question) · countdown ("Twelve months. Then the door locks.") · self-test ("Before I show you, guess.") · contradiction ("Which would be fine. Except…") · future flash ("Eight years later, at the mailbox…") · visual reveal (a letter flips, a number changes on screen).
-- **Reward rule:** every payoff delivers one reward: a number revealed, a character twist, a usable check, a rule in one line, or a cost in dollars or years. Rewards escalate through the video: fact → number → twist → cost → the bias.
-- **Visual sync:** every re-hook gets a scene cut, an on-screen number card or a sound cue in `03-voice-and-scenes.md`.
+- **Reward rule:** the viewer gets a reward about every 30 seconds, and every payoff delivers one: a number revealed, a character twist, a usable check, a rule in one line, or a cost in dollars or years. Rewards escalate through the video: fact → number → twist → cost → the bias.
+- **Visual sync:** every re-hook gets a scene cut, an on-screen number card or a sound cue in the shot list (`03-shotlist.csv`).
 - **Overlap:** open the next loop just before or as the current one pays off, so there is always an open question. Exceptions: the empathy break and the 1s pause before the Bias Reveal stay loop-free.
 - **Payoff rule:** micro re-hooks pay off within 60–90 seconds; act loops within their act. No fake teases; a loop that can't be paid off gets cut.
 - **Story, not hype:** loops come from the plot, the numbers or the characters ("June hadn't opened the second letter yet."). Banned: "you won't believe", "wait until you see", "but wait", and any tease the video doesn't deliver.
 - A question bridge counts as a loop only when the next section answers it.
-- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / sensory / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 140 wpm, then re-timed to the recorded audio). Then list any stretch over 45 seconds with no new re-hook, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
+- **Loop map:** at the end of `01-script.md`, list every loop: # · layer (big / sensory / act / micro) · re-hook type · opening line · timestamp · payoff line · timestamp · reward type (timestamps computed at 140 wpm, then re-timed to the recorded audio). Then list any stretch over 35 seconds with no new re-hook or reward, and any moment with fewer than 2 open loops, and fix them before reporting the script done.
 
 **Fact-check (mandatory, before voiceover)** — write results to `02-sources.md`
 - [ ] Every rule verified on IRS.gov, SSA.gov, Medicare.gov, CMS.gov, Fed SCF or BLS (fetch the page; do not rely on memory)
@@ -369,7 +464,7 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - [ ] 10-second hook: first ~25 words (measured) end by 0:10; first line ≤ 8 words and opens on the thumbnail's scene; a number spoken and on screen by 0:05; ends on an unanswered question; no setting, greeting or logo before it
 - [ ] Hook uses the formula matching the thumbnail's hook type and doesn't repeat the title word for word
 - [ ] Big loop opened by 0:10 and paid off at the Bias Reveal
-- [ ] Loop map complete: big loop + an act loop per beat + a micro re-hook every 30–45s, 2+ loops always open, every loop paid off on time with a reward, rewards escalate, re-hook types rotate, forced re-hook points covered, no hype phrases
+- [ ] Loop map complete: big loop + an act loop per beat + a micro re-hook about every 30s, 2+ loops always open, every loop paid off on time with a reward, rewards escalate, re-hook types rotate, forced re-hook points covered, no hype phrases
 - [ ] 4+ question bridges, 1 named trap, 1 empathy break
 - [ ] "What would you do?" with 4 instincts
 - [ ] Bias named on screen with a source
@@ -377,7 +472,7 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - [ ] Comment question about the viewer
 - [ ] One main emotion (+ max one supporting) named in the hook, peaking at the temptation, released at the empathy break and explained by the Bias Reveal; shown through scenes; no shame, panic or hype urgency
 - [ ] Early mini-payoff delivered by 3:00
-- [ ] Title's topic named by 0:15 and its key number on screen by 0:30
+- [ ] Title's topic clear to a first-time viewer by 0:10 and its key number on screen by 0:30
 - [ ] No disclaimer, data detour or third refrain before the promised rule is explained
 - [ ] Any how-to steps shown inside the story, 60s max (no standalone framework)
 - [ ] First soft subscribe ask placed before the channel's average view duration (default before 3:00)
@@ -391,6 +486,11 @@ Three layers run at once: the big loop (whole video), one act loop per beat (2�
 - [ ] Every big number has a life anchor; a deadpan punchline follows each big fact
 - [ ] Midpoint re-immersion at ~45–50% and a circular close
 - [ ] "Picture this" / "It's not X, it's Y" at most once each; no claimed channel history
+- [ ] Hook happens inside one everyday object or action; that object returns in the close
+- [ ] One owned phrase introduced by 3:00 and used 4–6 times; not a rival's phrase
+- [ ] The easy insult is rejected early and the viewer is told they're not broken
+- [ ] A reward about every 30 seconds
+- [ ] Voice chunks numbered, one per act, none cut mid-sentence
 
 If any item fails, fix the script before reporting it done.
 
@@ -408,8 +508,9 @@ If any item fails, fix the script before reporting it done.
 **Google Flow Agent prompts (mode `flow`, file `03-flow-prompts.md`)**
 - Part 1, Agent Instructions (project-wide): style, the locked cast looks from section 1, places, and the rules below. The owner pastes it once per Flow project and attaches the four saved cast references.
 - Part 2, cast reference sheets: only when references aren't saved yet; front and three-quarter views, no text.
-- Part 3, one Agent message per voiceover chunk: a fixed header, then one line per image: ID (F<chunk>-<nn>) · what the image shows. Mark 5–8 key beats VIDEO with a 6-second motion line (hook scene, temptation, June's line, Gary's twist, the close).
-- About one image per 10–12 seconds of narration; the code build adds number cards, source cards and motion between them, so the cut rate stays at one cut every 5–8 seconds.
+- Part 3, one Agent message per voiceover chunk: a fixed header, then one line per image: ID (F<chunk>-<nn>) · shot size · camera angle · what the image shows. Mark 5–8 key beats VIDEO with a 6-second motion line (hook scene, temptation, June's line, Gary's twist, the close).
+- About one image per 10–12 seconds of narration; the code build adds number cards, source cards and motion between them, so something visible changes every 3–5 seconds. Quiet emotional moments may hold for 6–8 seconds.
+- Key moments (hook, trap, temptation, Bias Reveal, close) get a coverage set instead of one image: wide · medium · close-up · insert · one expressive angle, with the same clothes, room, light and props in every prompt. The edit can only cut to angles that were made here.
 - Scene 1 is Thumbnail A's scene.
 - No text, numbers or letters in any Flow image: screens, papers and signs stay blank or blurred. Every number and word is added in code (Flow misspells them).
 - Part 4, the list of code-made cards per chunk, for the build.
@@ -424,29 +525,97 @@ beige cardigan over a blue shirt, deadpan half-closed eyes, thick clean outlines
 - Name the four cast references in every Agent message with the Flow cast reference names in `channel-state.md`; tell the user to never regenerate faces.
 - Numbers, source titles, fixed cards, captions and music are added in the build (section 6b), not in Flow.
 
-**Stay distinct — never use:** a blue cap, polo shirt, white moustache or sitcom-style art (The Wise Future's mascot) · a bald grandpa in a navy blazer pointing (Uncle John's mascot) · black-and-white engraved / scratchboard illustration or a scuba diver (Depth Theory's art: borrow its layout, never its look) · realistic AI faces or real people's likenesses.
+**Stay distinct — never use:** a blue cap, polo shirt, white moustache or sitcom-style art (The Wise Future's mascot) · a bald grandpa in a navy blazer pointing (Uncle John's mascot) · black-and-white engraved / scratchboard illustration or a scuba diver (Depth Theory's art: borrow its layout, never its look) · realistic AI faces or real people's likenesses · the bearded cartoon retiree in a cardigan or polo used by Retirement In Confidence and Matty Invests · Old Man Miller's wavy-haired pointing man · PsychLedger's comic-strip couple. Keep visible AI-tool watermarks (such as a small sparkle in a corner) out of every image.
 
-## 6b. Build (mode `build`)
+## 6b. Directing and build SOP (mode `build`, also called `edit`)
 
-**Inputs:** the Drive hand-off folder (voice/, script/, flow/), `01-script.md`, `03-flow-prompts.md`, `02-sources.md`.
+Role: film director, editor and sound designer. The aim is a video that feels filmed, not a slideshow of stills. Every angle, move and cut has a reason the viewer can feel.
 
-**Order:**
+**Inputs:** the Drive hand-off folder (voice/, script/, flow/), `01-script.md`, `03-flow-prompts.md`, `02-sources.md`. On the code-only route, draw the scenes in code in Walter's locked style.
+
+**Order**
 1. Check every expected file is there; list anything missing and stop.
-2. Measure each voiceover chunk with ffprobe. Time each scene inside its chunk by its share of the chunk's words, or by word timestamps if the owner supplies a timestamped transcript.
-3. Build chunk 1 first and send a 30-second preview for approval of the look (captions, cards, motion). Build the rest only after the owner's yes.
-4. Render each chunk, then join them with FFmpeg.
+2. Measure each voiceover chunk with ffprobe. Time each scene inside its chunk by word timestamps if available, otherwise by its share of the chunk's words. The recorded audio sets the edit, never the 140 wpm estimate.
+3. Director's read: for each beat write one line on what the viewer should feel and whose moment it is.
+4. Shot list in `03-shotlist.csv`: # · start · end · line · shot size · angle · move · image ID or layer · on-screen text · sound · reason.
+5. Coverage check: list any angle the images can't give, and ask the owner for those Flow images (with ready prompts) before building.
+6. Build chunk 1 first and send a 30-second preview for approval of the look (captions, cards, angles, motion). Build the rest only after the owner's yes.
+7. Render each chunk, join them with FFmpeg, then run the quality check below.
 
-**Visual rules:**
-- Every still moves: slow zoom (3–6%) or pan; Flow clips play at their own length.
-- Number cards: large, white with one red accent, on screen while the number is spoken. Source cards show the page title, agency and URL.
+**Camera language**
+
+| Choice | Use it for |
+|---|---|
+| Extreme wide | Loneliness, scale: Walter small in a big room or street |
+| Wide | Establish a new place |
+| Medium | Talking, deciding, everyday action |
+| Close-up | A feeling lands |
+| Extreme close-up / insert | The number, the pen, the thumb over the button |
+| Walter's point of view | Puts the viewer in the chair ("you"). At least 4 per video |
+| Over the shoulder | June or Gary sees what Walter won't say |
+| High angle | Walter feels small, exposed or behind |
+| Low angle | The threat, the letter or Gary's truck has the power |
+| Top-down | Table, papers, cards: the decision laid out |
+| Through a window, doorway or mirror | Private moments, comparison, regret |
+| Slight tilt | Something is wrong. Temptation only |
+
+| Move | Use it for |
+|---|---|
+| Slow push in | Realisation, rising worry |
+| Slow pull out | Consequence, loneliness, the close |
+| Pan or tilt to reveal | The letter, the total, who is standing there |
+| Layered parallax | Depth in a still scene |
+| Focus shift | Attention moves from object to person |
+| Match cut | The same object, years later |
+| Dolly zoom | Once per video, at the Bias Reveal or the point of no return |
+| Locked, no movement | The heaviest line. Stillness after movement is a tool too |
+
+**Camera plan by beat**
+
+| Beat | Plan |
+|---|---|
+| Hook 0:00 / 0:03 / 0:07 | Thumbnail scene, low angle on the threat → extreme close-up of the number → push in on Walter's eyes |
+| Settle in | One wide of the room, then Walter's point of view |
+| Myth | Bright, level, calm framing |
+| Rule and trap | Top-down on papers, inserts for each number, trap card |
+| Temptation | Frames get tighter shot by shot; slight tilt; the pen or button in extreme close-up |
+| What would you do? | Four instincts, four different angles |
+| Empathy break | Locked wide, soft light, no on-screen numbers |
+| Bias Reveal | One second of stillness, card, then the only dolly zoom or a slow pull out |
+| Years later | Match cut on the opening object |
+| Close | Repeat the opening composition with one thing changed |
+
+**Rules**
+- Never use the same shot size AND angle twice in a row. Two shots of the same subject must change by a clear step in size or about 30° in angle; smaller changes look like mistakes.
+- **A crop is not a new angle.** Zooming into a still changes size only. High, low, top-down, point-of-view and over-the-shoulder shots need a new image of the same moment, or real layers in three.js. A layered 2D scene can turn about 10–15° before it looks flat.
+- **Coverage set** for each key moment (hook, trap, temptation, reveal, close): wide · medium · close-up · insert · one expressive angle. Same character reference, clothes, room, light and props in every prompt.
+- Use at least 6 different angles or sizes in any 2 minutes. Keep people on the same side of the frame within a scene.
+- Crop no tighter than the image can stay sharp at 1080p; otherwise make a new image.
+- Ease every move in and out. Slow moves of about 3–6% per shot. Stills move by default; hold one still only on purpose, for a heavy line. Flow clips play at their own length. No shake, strobing, fast spins or constant zooming: many viewers are over 60 and watch on a TV.
+- Cut on meaning: the turn word, a number, a look, a sound. Let a sound start just before its picture where it helps.
+- One focal point per shot. Every spoken key number appears on screen as it is said and stays at least 2 seconds.
+- Number cards: large, white with one red accent. Source cards show the page title, agency and URL.
 - Fixed cards: "THE TRAP", "THE BIAS" and the decision tree, same design every video.
-- three.js only for depth shots that need it (the ranking staircase, a chart falling off a cliff).
-- Captions burned in: large (about 64 px at 1080p), white with a dark outline, at most 2 lines, inside the bottom safe area; plus a separate `captions.srt` from the same timings.
-- Audio: voice at about −14 LUFS; ambient music with no lyrics about 12–14 dB under the voice; one sound cue on the hook's number; silence under the Bias Reveal.
+- three.js for shots that need real depth: layered camera moves on key moments, the ranking staircase, a chart falling off a cliff.
+- Captions burned in: large (about 64 px at 1080p), white with a dark outline, at most 2 lines, inside the bottom safe area, never over Walter's face or the key number; plus a separate `captions.srt` from the same timings.
+- Walter matches his locked design in every shot. Replace any image where his face, glasses, eyes or cardigan drift.
 
-**Output:** 1920×1080, 30 fps, H.264 MP4 with AAC 48 kHz, in `videos/<slug>/render/final.mp4`, uploaded to the Drive folder.
+**Sound:** voice at about −14 LUFS, peaks under −1 dB; ambient music with no lyrics about 12–14 dB under the voice, silent under the Bias Reveal; quiet room tone in each place; one sound cue on the hook's number; one small sound for each important object.
 
 **Proofread gate (blocking):** before the final render, list every on-screen number and word next to its line in `01-script.md` and fix any mismatch (video #1 went live as "$1 1 Million").
+
+**Quality check (on the rendered file, not the plan)**
+- [ ] Contact sheet viewed at one frame every 2 seconds, plus every cut in the first 30 seconds
+- [ ] No repeated framing back to back, no blank or frozen frames, no unplanned hold over 8 seconds
+- [ ] 4+ point-of-view shots, 6+ sizes or angles per 2 minutes, coverage sets used
+- [ ] Every on-screen number matches `01-script.md` exactly
+- [ ] Voice, captions and picture in sync at the start, middle and end
+- [ ] Loudness and peaks measured; no clicks between voice chunks
+- [ ] 1920×1080, 30 fps, full length matches the audio, file plays to the end
+- [ ] Readable on a phone and from across a room
+Fix what fails, render again, and report what was checked. You can check frames, timings and levels but can't feel the pacing as a viewer, so ask the user to watch it once before publishing.
+
+**Output:** 1920×1080, 30 fps, H.264 MP4 with AAC 48 kHz, in `videos/<slug>/render/final.mp4`, uploaded to the Drive folder.
 
 ## 7. Thumbnail SOP (modes `package` and `thumbnail`)
 
@@ -460,7 +629,7 @@ ONE concept that reads in under a second, Walter labelled "YOU". **Show the conf
 
 **Max 3 elements:** Walter ("YOU →", one clear emotion) · ONE story object from the script · 2–4 words of text. The key number is hidden, blurred, half-covered or a "?".
 
-**Locked layout (every thumbnail):** the same composition on every video, so the channel is recognised in the feed before a word is read; only the threat object and the text change. Background and mood follow "Mood" below.
+**Locked layout (version A on every video):** the same composition on every video, so the channel is recognised in the feed before a word is read; only the threat object and the text change. Background and mood follow "Mood" below.
 - Text top-left: 2–4 words, heavy white caps, ONE red word.
 - The threat object on the right, filling 60–70% of the frame (IRS envelope, SSA letter, a market-crash cliff, a 1099-R, a claim form), facing Walter.
 - Walter tiny, bottom-left (about 5% of the frame), holding a phone or reading light whose beam lands on the threat.
@@ -470,7 +639,14 @@ ONE concept that reads in under a second, Walter labelled "YOU". **Show the conf
 - Eye path: text → arrow → Walter → beam → threat.
 - Single-scene hook types (H1, H3, H5) use the layout as is. Two-panel types (H2, H4) keep their panels but use the same text position, red word and arrow.
 
-**Text grammar — the threat has already noticed YOU:** write the text as "IT [verb] YOU.." or a close variant, present tense, the threat acting on the viewer: IT FOUND YOU.. · IT'S COUNTING.. · IT KNOWS YOUR AGE.. · NOT ON YOUR SIDE.. · DON'T CLICK YET.. · YOU CAN'T UNDO IT.. Use it for version A by default; version B may use its hook type's own text. Avoid generic threats with no hidden sense ("YOU'RE NEXT", "IN ITS WAY"). Reason: across Depth Theory's 17 videos (Dec 2026), "IT HEARS / SEES / FOLLOWS / HUNTS / CHOSE YOU" drew 0.65M–10.6M views while generic threats drew 40K–87K (video ages differ: a pattern, not proof).
+**Text grammar — the threat has already noticed YOU:** write the text as "IT [verb] YOU.." or a close variant, present tense, the threat acting on the viewer: IT FOUND YOU.. · IT'S COUNTING.. · IT KNOWS YOUR AGE.. · NOT ON YOUR SIDE.. · DON'T CLICK YET.. · YOU CAN'T UNDO IT.. Use it for version A by default; version B uses the Thought layout below. Avoid generic threats with no hidden sense ("YOU'RE NEXT", "IN ITS WAY"). Reason: across Depth Theory's 17 videos (Dec 2026), "IT HEARS / SEES / FOLLOWS / HUNTS / CHOSE YOU" drew 0.65M–10.6M views while generic threats drew 40K–87K (video ages differ: a pattern, not proof).
+
+**Thought layout (version B on every video, a test against version A):**
+- Walter large, 35–45% of the frame, one clear emotion, holding or facing ONE everyday object from the hook scene.
+- 2–4 words that are his private thought or a blunt consequence, in first or second person: "I CAN AFFORD IT." and "YOU'LL DIE WITH IT" are rival examples; write our own.
+- One coloured word, plain or simple background, no arrow needed.
+- Keep Walter's half-closed eyes recognisable even when he looks worried.
+Reason: in the Dec 2026 teardown many of the niche's hits used a large character and the viewer's own thought. That is a pattern, not proof, so version A stays until Test & Compare shows a winner. If version B wins 3 of 5 tests, ask the owner about making it the default.
 
 **Hook types (take them from the script's beats):**
 - **H1 Hidden number** (cold open): SSA letter or phone balance, number blurred or under Walter's thumb, red circle. Text: "WHICH ONE?" · "NOT THIS ONE".
@@ -484,7 +660,7 @@ Walter's locked design (glasses, cardigan, deadpan face) is the differentiator: 
 **Composition**
 - Walter = "YOU", marked with a red "YOU →" or a red arrow.
 - **Expression (thumbnails only):** Walter shows ONE clear emotion that matches the threat (worry, shock, a sweat drop). Inside the video he stays deadpan. Always keep the locked design (thin round glasses, grey hair tuft, beige cardigan over a blue shirt) so viewers recognise him across videos; start every thumbnail prompt with the locked Walter prompt.
-- Power gap: Walter small, the threat or status object big.
+- Power gap (version A): Walter small, the threat or status object big.
 - ONE hard number object: phone balance, tax form, SSA letter or price tag.
 - Ranking stories (where your savings rank): a staircase or crowd of stickmen with Walter mid-staircase.
 
@@ -494,7 +670,7 @@ Walter's locked design (glasses, cardigan, deadpan face) is the differentiator: 
 
 **Never:** diagrams, whiteboards, 3+ text blocks, split screens with 3+ panels or 4 labels, charts with small type, empty speech bubbles, the answer number shown in full. A 2-panel split with one label per panel is allowed (H2, H4).
 
-**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · locked layout used (text top-left, red arrow, tiny Walter bottom-left, threat 60–70% of the frame, red the only saturated colour) · text shows the threat acting on YOU, not a generic threat · both uploaded to Test & Compare.
+**Checklist:** readable at 160px wide AND from across the room on a TV (TV + tablet were 40% of video #1's viewers) · one focal point · conflict visible · text matches and adds to the title without repeating its key word or its number (title says "Trap" → text says "LOCKED", not "TRAPPED"; video #1 repeated "$1.1M" from the title) · fits the mood · vidIQ thumbnail score run on both (once images exist); target 60+ and beat the current thumbnail · a stranger can say the question in 1 second · the answer is not visible · max 3 elements · the thumbnail's scene appears in the first 10 seconds of the video · A and B use different hook types · version B uses the Thought layout; version A uses the locked layout (text top-left, red arrow, tiny Walter bottom-left, threat 60–70% of the frame, red the only saturated colour) · version A's text shows the threat acting on YOU, not a generic threat; version B's text is a thought the viewer would admit to · both uploaded to Test & Compare.
 
 **vidIQ generation (when available):** generate 3 concepts with vidiq_generate_thumbnail (pass the videoId once uploaded so the current thumbnail is the style reference, and describe the locked stickman style in userQuery), poll vidiq_job_poll, look at them with vidiq_get_images, and recommend one with reasons, not by score alone. Give each imageUrl as a download link. Publishing through vidiq_update_video_thumbnail needs YouTube verification first; if the user prefers, give manual Studio upload steps instead.
 
@@ -656,6 +832,6 @@ Date,Ride target,Title,Bias,Trap,Primary keyword,Volume,Competition,Data year,Le
 
 ## 13. Finishing a run
 
-End with: the folder path, the self-audit line, a ✅/❌ summary of the checklists that apply to the mode, what changed in `channel-state.md`, any facts you could not verify, and the single next step for the human (e.g. "Record Act 1 in ElevenLabs").
+End with: the folder path, the role line for each step run (section 0b), the self-audit line, a ✅/❌ summary of the checklists that apply to the mode, what changed in `channel-state.md`, any facts you could not verify, and the single next step for the human (e.g. "Record Act 1 in ElevenLabs").
 
 After `metadata`, the next step is always `review`: the proofread gate before publishing, then the 48h CTR check and the day-7 suggested check.

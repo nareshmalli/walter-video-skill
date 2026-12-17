@@ -62,7 +62,7 @@ I built this skill to fix the failure modes I kept hitting when I asked AI to "m
 
 **The Fix** is to start from proven demand, never from a blank page:
 
-- `/walter-video idea` runs every topic through the idea gate: real search demand with competition ≤ 40, outlier videos at ≥ 3× their channel's baseline in the last 12 months, and a bias, story and official rule that check out. Only ideas that pass go into the backlog.
+- `/walter-video idea` runs every topic through the idea gate: real search demand with competition ≤ 40, recent breakout videos (last 90 days, at least one from the last 30, still gaining views) at ≥ 3× their channel's baseline, and a bias, story and official rule that check out. Only ideas that pass go into the backlog.
 
 It's the step I run most. It stops and waits for you to choose, because the topic is your call, not the agent's.
 
@@ -78,7 +78,7 @@ It's the step I run most. It stops and waits for you to choose, because the topi
 
 - One narrator voice (second person, "you"), one cast (Walter, June, Gary, Danny), one behavioural bias and one named trap per video.
 - `/walter-video script` writes to a fixed beat sheet: cold open → myth → escalation → empathy break → temptation → "What would you do?" → Bias Reveal → caveats → close.
-- Calm curiosity loops: one big loop paid off at the Bias Reveal, a micro-loop every 60–90 seconds and a useful mini-payoff by 3:00. The script ends with a loop map you can check against your retention graph.
+- Calm curiosity loops: one big loop paid off at the Bias Reveal, a re-hook or reward about every 30 seconds and a useful mini-payoff by 3:00. The script ends with a loop map you can check against your retention graph.
 - A pre-voice checklist the script must pass before it's marked done. Word counts are measured, not guessed.
 
 ### #3: One Wrong Number Kills Trust
@@ -104,7 +104,7 @@ It's the step I run most. It stops and waits for you to choose, because the topi
 
 **The Fix:**
 
-- `/walter-video visuals` prefixes every Google Flow scene prompt with the locked Walter prompt, adds a new scene every 5–8 seconds, and puts every spoken number on screen.
+- `/walter-video flow` prefixes every Google Flow scene prompt with the locked Walter prompt, plans shot sizes and camera angles for every key moment, and the build puts every spoken number on screen.
 - `/walter-video thumbnail` makes two A/B versions with one concept that shows the conflict, not just the subject. Walter is labelled "YOU", there are 2–4 words of text, and the mood is set by the story type.
 - Hard "never use" rules keep Walter visually distinct from competitor mascots.
 
@@ -128,7 +128,7 @@ YouTube fundamentals matter more than ever in the AI age: real demand, a distinc
 
 ## Reference
 
-One skill, thirteen modes (SOP v2.6). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
+One skill, thirteen modes (SOP v2.7). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
 
 ### Commands
 
@@ -142,13 +142,20 @@ One skill, thirteen modes (SOP v2.6). You call it as `/walter-video <mode> <topi
 | `/walter-video voice <topic>` | ElevenLabs v4 chunks with audio tags, plus the same chunks as plain text |
 | `/walter-video route <topic>` | Asks one question: visuals in code only (FFmpeg, Remotion, three.js), or Google Flow plus code |
 | `/walter-video flow <topic>` | Google Flow Agent instructions with all four characters locked, and one Agent message per voiceover chunk |
-| `/walter-video build <topic>` | Builds the finished video in code from your Drive folder of voiceovers, script chunks and Flow images, after a 30-second preview |
+| `/walter-video build <topic>` | Directs and builds the finished video in code from your Drive folder of voiceovers, script chunks and Flow images: shot list, camera plan, sound and a quality check, after a 30-second preview. Also called `edit` |
 | `/walter-video thumbnail <topic>` | Generate, score or redo the A/B thumbnails locked at `package` |
 | `/walter-video metadata <topic>` | One packaging file: title and score, thumbnails, description with trust block, chapters, tags, playlist, pinned comment, end screen, posting schedule, SRT |
 | `/walter-video review <title>` | Post-publish checks and next actions from your numbers, ending with a LESSONS line |
 | `/walter-video full` | idea gate → pain points → outlier teardown → packaging lock → script → voice → route → flow → build → metadata → review. Stops for your approval after the idea gate and after the script |
 
 Add `step` to `full` to stop after every stage, or `auto to <stage>` to run straight through to that stage. Every mode reads `channel-state.md` first and ends with a self-audit line (`Audit: n fixes`).
+
+### What's new in v2.7
+
+- **An expert role for every step**, each with a pass bar, from trend strategist to film director. The fact-checker can overrule every other role.
+- **Recent breakouts first:** fresh videos that are still gaining views lead the research. Older hits are backup proof only.
+- **A directed build:** 12 shot types, a camera plan for each story beat, and a quality check on the rendered file.
+- **Competitor lessons (Dec 2026):** start from a visible habit, open on a small everyday scene, and test a large-Walter thumbnail as version B.
 
 ### What it writes
 
@@ -164,6 +171,7 @@ Each video gets its own folder: `videos/YYYY-MM-DD-<slug>/`
 | `01-script-chunks.txt` | The same chunks without tags, for the build and subtitles |
 | `02-sources.md` | Proof for every rule and number |
 | `03-flow-prompts.md` | Google Flow Agent instructions and one message per chunk |
+| `03-shotlist.csv` | Shot sizes, angles, moves and sound cues for the build |
 | `04-thumbnails.md` | Locked title + alternates, thumbnail versions A and B |
 | `05-metadata.md` | Everything you paste into YouTube Studio |
 | `captions.srt` | Captions timed to the recorded voiceover |

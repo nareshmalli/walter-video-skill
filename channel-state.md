@@ -23,3 +23,7 @@ Flow cast reference names: Walter · June · Gary · Danny
 Subscribers: 0
 Audience (channel, Dec 1–11, ~92% Short views): US 78% · ages 45+ 31% · top age 25–34 (31%)
 LESSONS FROM LAST VIDEOS (2026-12-13 analysis of #1–#3): Views come from suggested, not search: #1 got 88% of its watch time next to a 435K outlier on the same feeling, while #2 and #3 attached to nothing · CTR verdict: unknown (impressions not in the API) · One fix: every video names one ride target, takes a feeling topic, and freezes its title and thumbnail for 7 days.
+Narration pace: 140 wpm
+ElevenLabs voice: (name) · Stability · Similarity
+Flow cast references saved: yes / no (date)
+Drive hand-off folder: (link)

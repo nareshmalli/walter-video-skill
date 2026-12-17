@@ -128,7 +128,7 @@ YouTube fundamentals matter more than ever in the AI age: real demand, a distinc
 
 ## Reference
 
-One skill, ten modes (SOP v2.5). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
+One skill, thirteen modes (SOP v2.6). You call it as `/walter-video <mode> <topic>`. Claude can also pick it up on its own when you ask about a Walter video.
 
 ### Commands
 
@@ -139,11 +139,14 @@ One skill, ten modes (SOP v2.5). You call it as `/walter-video <mode> <topic>`. 
 | `/walter-video outlier <topic>` | Teardown of the strongest outlier video for that idea |
 | `/walter-video package <topic>` | Packaging lock: title + 2 alternates and thumbnails A/B, written **before** the script |
 | `/walter-video script <topic>` | Script + loop map + official-source fact-check + pre-voice checklist |
-| `/walter-video visuals <topic>` | ElevenLabs direction (pauses, pronunciation) + Google Flow scene list. Pass 1 from the script, pass 2 re-timed to your recorded transcript |
+| `/walter-video voice <topic>` | ElevenLabs v4 chunks with audio tags, plus the same chunks as plain text |
+| `/walter-video route <topic>` | Asks one question: visuals in code only (FFmpeg, Remotion, three.js), or Google Flow plus code |
+| `/walter-video flow <topic>` | Google Flow Agent instructions with all four characters locked, and one Agent message per voiceover chunk |
+| `/walter-video build <topic>` | Builds the finished video in code from your Drive folder of voiceovers, script chunks and Flow images, after a 30-second preview |
 | `/walter-video thumbnail <topic>` | Generate, score or redo the A/B thumbnails locked at `package` |
-| `/walter-video metadata <topic>` | Final title, description with trust block, chapters, tags, pinned comment, end screen, playlist, SRT, pre-publish proofread |
+| `/walter-video metadata <topic>` | One packaging file: title and score, thumbnails, description with trust block, chapters, tags, playlist, pinned comment, end screen, posting schedule, SRT |
 | `/walter-video review <title>` | Post-publish checks and next actions from your numbers, ending with a LESSONS line |
-| `/walter-video full` | idea gate → pain points → outlier teardown → packaging lock → script → fact-check → visuals → metadata. Stops for your approval after the idea gate and after the script |
+| `/walter-video full` | idea gate → pain points → outlier teardown → packaging lock → script → voice → route → flow → build → metadata → review. Stops for your approval after the idea gate and after the script |
 
 Add `step` to `full` to stop after every stage, or `auto to <stage>` to run straight through to that stage. Every mode reads `channel-state.md` first and ends with a self-audit line (`Audit: n fixes`).
 
@@ -157,12 +160,14 @@ Each video gets its own folder: `videos/YYYY-MM-DD-<slug>/`
 | `00-pain-points.md` | Audience pain points, the gap, where they go in the script |
 | `00-outlier.md` | Teardown of the strongest outlier |
 | `01-script.md` | The full script with on-screen notes, checklist and loop map |
-| `01-voiceover.txt` | Paste into ElevenLabs, one act at a time |
+| `01-voiceover.txt` | Paste into ElevenLabs v4, one chunk at a time |
+| `01-script-chunks.txt` | The same chunks without tags, for the build and subtitles |
 | `02-sources.md` | Proof for every rule and number |
-| `03-voice-and-scenes.md` | Pause points and Flow scene prompts |
+| `03-flow-prompts.md` | Google Flow Agent instructions and one message per chunk |
 | `04-thumbnails.md` | Locked title + alternates, thumbnail versions A and B |
 | `05-metadata.md` | Everything you paste into YouTube Studio |
-| `captions.srt` | Estimated captions (re-sync after voiceover) |
+| `captions.srt` | Captions timed to the recorded voiceover |
+| `render/final.mp4` | The finished video |
 
 Plus, in the channel root: `channel-state.md` (video number, averages, last bias, real links, lessons), `backlog.md` (gated ideas) and `tracker.csv` (every published video).
 
@@ -170,7 +175,7 @@ Plus, in the channel root: `channel-state.md` (video number, averages, last bias
 
 - **Claude Code** on a paid Claude plan
 - **vidIQ MCP**: optional. Without it, the skill asks you to paste the numbers and never makes them up.
-- **ElevenLabs** for voice and **Google Flow** for stickman visuals. The skill writes the direction; you do the generating.
+- **ElevenLabs** for voice and **Google Flow** for stickman visuals. The skill writes the direction; you do the generating. Claude then builds the video in code with **FFmpeg**, **Remotion** and **three.js**, with files handed over through a **Google Drive** folder.
 
 ### Make it your own
 
